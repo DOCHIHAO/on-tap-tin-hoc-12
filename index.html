@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Bộ ôn tập Tin học 12 Học kì I (Bài 8–16): 107 câu Trắc nghiệm và 18 câu Đúng/Sai có giải thích, thi thử bấm giờ, tương thích mọi thiết bị." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ôn tập Tin học 12 – Học kì I (Bài 8–16)" />
+  <meta property="og:description" content="107 câu Trắc nghiệm + 18 câu Đúng/Sai (72 ý) bám sát Đề cương 2026–2027, có chấm điểm tự động và chế độ thi thử bấm giờ." />
+  <title>Ôn tập Tin học 12 – Học kì I (Bài 8–16)</title>
+  <script id="tw-cdn" src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, input, select, label {
+      touch-action: manipulation;
+    }
+
+    /* Standalone theme tokens (applied by JS ONLY when opened outside Antigravity) */
+    body[data-standalone-theme="light"] {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    body[data-standalone-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Progressive tint fallbacks (works even on older iOS < 16.2 / Android without color-mix) */
+    .tint-primary {
+      background-color: var(--content);
+      border-color: var(--primary);
+    }
+    .tint-success {
+      background-color: var(--content);
+      border-color: var(--success);
+    }
+    .tint-error {
+      background-color: var(--content);
+      border-color: var(--error);
+    }
+    .tint-warning {
+      background-color: var(--content);
+      border-color: var(--warning);
+    }
+    @supports (background: color-mix(in srgb, red 10%, transparent)) {
+      .tint-primary {
+        background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+        border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+      }
+      .tint-success {
+        background-color: color-mix(in srgb, var(--success) 13%, transparent);
+        border-color: color-mix(in srgb, var(--success) 48%, transparent);
+      }
+      .tint-error {
+        background-color: color-mix(in srgb, var(--error) 13%, transparent);
+        border-color: color-mix(in srgb, var(--error) 48%, transparent);
+      }
+      .tint-warning {
+        background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+        border-color: color-mix(in srgb, var(--warning) 48%, transparent);
+      }
+    }
+
+    /* Gate hover effects to pointer devices so touch taps don't stick */
+    @media (hover: hover) and (pointer: fine) {
+      .opt-hover:hover:not(:disabled) {
+        border-color: var(--primary);
+        background-color: var(--content);
+      }
+      .pill-idle:hover {
+        border-color: var(--primary);
+      }
+      @supports (background: color-mix(in srgb, red 10%, transparent)) {
+        .opt-hover:hover:not(:disabled) {
+          background-color: color-mix(in srgb, var(--primary) 8%, var(--card));
+        }
+      }
+    }
+    .opt-hover:active:not(:disabled),
+    .tap-scale:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      background-color: var(--content);
+      color: var(--code-foreground, var(--foreground));
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.5rem;
+      background-color: var(--content);
+      color: var(--code-foreground, var(--foreground));
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: pre;
+      max-width: 100%;
+      margin: 0;
+    }
+    @supports (background: color-mix(in srgb, red 10%, transparent)) {
+      .code-inline {
+        background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+      }
+      .code-block {
+        background-color: color-mix(in srgb, var(--foreground) 6%, var(--content));
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pill-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-idle {
+      background-color: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .nav-dot-current {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Mobile bottom sticky bar + safe area */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .has-mobile-bar {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 640px) {
+      .mobile-bottom-bar { display: none !important; }
+      .has-mobile-bar { padding-bottom: 1.5rem; }
+    }
+
+    .modal-panel {
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Prevent iOS Safari input/select auto-zoom on mobile */
+    @media (max-width: 639px) {
+      input[type="text"], input[type="number"], select {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Print cleanliness */
+    @media print {
+      .mobile-bottom-bar, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+
+    /* ============== OFFLINE FALLBACK CSS (active ONLY if Tailwind CDN fails/offline) ============== */
+    body.no-tailwind #app { max-width: 64rem; margin: 0 auto; padding: 0.75rem; display: flex; flex-direction: column; gap: 1rem; }
+    body.no-tailwind header, body.no-tailwind section, body.no-tailwind article { background: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; }
+    body.no-tailwind article { padding: 0; overflow: hidden; }
+    body.no-tailwind article > div:last-child { padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+    body.no-tailwind h1, body.no-tailwind h2, body.no-tailwind h3 { margin: 0; font-weight: 700; }
+    body.no-tailwind p { margin: 0; }
+    body.no-tailwind button { font: inherit; color: inherit; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); padding: 0.5rem 0.75rem; cursor: pointer; min-height: 40px; }
+    body.no-tailwind button:disabled { opacity: 0.45; cursor: not-allowed; }
+    body.no-tailwind button.pill-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    body.no-tailwind input[type="text"], body.no-tailwind input[type="number"], body.no-tailwind select {
+      width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border);
+      background: var(--content); color: var(--foreground); font: inherit;
+    }
+    body.no-tailwind .hidden { display: none !important; }
+    body.no-tailwind .block { display: block !important; }
+    body.no-tailwind .flex { display: flex; }
+    body.no-tailwind .flex-col { flex-direction: column; }
+    body.no-tailwind .flex-wrap { flex-wrap: wrap; }
+    body.no-tailwind .items-center { align-items: center; }
+    body.no-tailwind .items-start { align-items: flex-start; }
+    body.no-tailwind .justify-between { justify-content: space-between; }
+    body.no-tailwind .justify-center { justify-content: center; }
+    body.no-tailwind .justify-end { justify-content: flex-end; }
+    body.no-tailwind .gap-1\.5 { gap: 0.375rem; }
+    body.no-tailwind .gap-2 { gap: 0.5rem; }
+    body.no-tailwind .gap-2\.5 { gap: 0.625rem; }
+    body.no-tailwind .gap-3 { gap: 0.75rem; }
+    body.no-tailwind .gap-4 { gap: 1rem; }
+    body.no-tailwind .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    body.no-tailwind .space-y-2 > * + * { margin-top: 0.5rem; }
+    body.no-tailwind .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    body.no-tailwind .space-y-3 > * + * { margin-top: 0.75rem; }
+    body.no-tailwind .space-y-4 > * + * { margin-top: 1rem; }
+    body.no-tailwind .grid { display: grid; }
+    body.no-tailwind .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    body.no-tailwind .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.no-tailwind .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.no-tailwind .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    body.no-tailwind .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    body.no-tailwind .w-full { width: 100%; }
+    body.no-tailwind .flex-1 { flex: 1 1 0%; }
+    body.no-tailwind .min-w-0 { min-width: 0; }
+    body.no-tailwind .shrink-0 { flex-shrink: 0; }
+    body.no-tailwind .overflow-x-auto { overflow-x: auto; }
+    body.no-tailwind .whitespace-nowrap { white-space: nowrap; }
+    body.no-tailwind .text-left { text-align: left; }
+    body.no-tailwind .text-center { text-align: center; }
+    body.no-tailwind .text-xs { font-size: 0.75rem; }
+    body.no-tailwind .text-sm { font-size: 0.875rem; }
+    body.no-tailwind .text-base { font-size: 1rem; }
+    body.no-tailwind .text-xl { font-size: 1.25rem; }
+    body.no-tailwind .text-2xl { font-size: 1.5rem; }
+    body.no-tailwind .font-medium { font-weight: 500; }
+    body.no-tailwind .font-semibold { font-weight: 600; }
+    body.no-tailwind .font-bold { font-weight: 700; }
+    body.no-tailwind .font-extrabold { font-weight: 800; }
+    body.no-tailwind .rounded-lg { border-radius: 0.5rem; }
+    body.no-tailwind .rounded-xl { border-radius: 0.75rem; }
+    body.no-tailwind .rounded-full { border-radius: 9999px; }
+    body.no-tailwind .border { border: 1px solid var(--border); }
+    body.no-tailwind .border-t { border-top: 1px solid var(--border); }
+    body.no-tailwind .p-3 { padding: 0.75rem; }
+    body.no-tailwind .p-3\.5 { padding: 0.875rem; }
+    body.no-tailwind .p-4 { padding: 1rem; }
+    body.no-tailwind .p-5 { padding: 1.25rem; }
+    body.no-tailwind .pt-2 { padding-top: 0.5rem; }
+    body.no-tailwind .pt-3 { padding-top: 0.75rem; }
+    body.no-tailwind .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    body.no-tailwind .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    body.no-tailwind .fixed { position: fixed; }
+    body.no-tailwind .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    body.no-tailwind .z-50 { z-index: 50; }
+    body.no-tailwind .max-w-sm { max-width: 24rem; }
+    body.no-tailwind .max-w-lg { max-width: 32rem; }
+    body.no-tailwind .w-7 { width: 1.75rem; height: 1.75rem; }
+    body.no-tailwind .h-1 { height: 0.25rem; }
+    body.no-tailwind .h-1\.5 { height: 0.375rem; }
+    body.no-tailwind .h-full { height: 100%; }
+    body.no-tailwind .relative { position: relative; }
+    body.no-tailwind .absolute { position: absolute; }
+    body.no-tailwind .overflow-hidden { overflow: hidden; }
+    body.no-tailwind .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.no-tailwind .items-end { align-items: flex-end; }
+    body.no-tailwind .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+    body.no-tailwind .bg-\[var\(--content\)\] { background-color: var(--content); }
+    body.no-tailwind .bg-\[var\(--card\)\] { background-color: var(--card); }
+    body.no-tailwind .bg-\[var\(--background\)\] { background-color: var(--background); }
+    body.no-tailwind .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    body.no-tailwind .text-\[var\(--primary\)\] { color: var(--primary); }
+    body.no-tailwind .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25); }
+    @media (min-width: 640px) {
+      body.no-tailwind #app { padding: 1.5rem; }
+      body.no-tailwind .sm\:block { display: block !important; }
+      body.no-tailwind .sm\:hidden { display: none !important; }
+      body.no-tailwind .sm\:flex { display: flex !important; }
+      body.no-tailwind .sm\:inline { display: inline !important; }
+      body.no-tailwind .sm\:inline-flex { display: inline-flex !important; }
+      body.no-tailwind .sm\:flex-row { flex-direction: row !important; }
+      body.no-tailwind .sm\:items-center { align-items: center !important; }
+      body.no-tailwind .sm\:justify-end { justify-content: flex-end !important; }
+      body.no-tailwind .sm\:w-auto { width: auto !important; }
+      body.no-tailwind .sm\:w-56 { width: 14rem !important; }
+      body.no-tailwind .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.no-tailwind .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      body.no-tailwind .sm\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      body.no-tailwind .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      body.no-tailwind .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.no-tailwind .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="tw-probe" class="hidden" aria-hidden="true"></div>
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-6 space-y-3 sm:space-y-4"></div>
+
+  <script>
+    const LESSONS = [
+      { id: 8,  short: "Bài 8",  name: "Bài 8: Định dạng văn bản" },
+      { id: 9,  short: "Bài 9",  name: "Bài 9: Tạo danh sách, bảng" },
+      { id: 10, short: "Bài 10", name: "Bài 10: Tạo liên kết" },
+      { id: 11, short: "Bài 11", name: "Bài 11: Đa phương tiện & khung nội tuyến" },
+      { id: 12, short: "Bài 12", name: "Bài 12: Tạo biểu mẫu" },
+      { id: 13, short: "Bài 13", name: "Bài 13: Khái niệm, vai trò của CSS" },
+      { id: 14, short: "Bài 14", name: "Bài 14: Định dạng văn bản bằng CSS" },
+      { id: 15, short: "Bài 15", name: "Bài 15: Tạo màu cho chữ và nền" },
+      { id: 16, short: "Bài 16", name: "Bài 16: Định dạng khung" }
+    ];
+
+    // 107 Câu Trắc nghiệm (Phần I)
+    const MCQ_DATA = [
+      // ==================== BÀI 8 (11 câu) ====================
+      {
+        id: "b8-mc-1", lesson: 8, orig: "Câu 1",
+        q: "Nếu muốn tạo đoạn văn bản màu đỏ với phông chữ Arial và cỡ chữ 16px, trong thẻ `<p>` ta sẽ viết theo cách nào sau đây?",
+        options: [
+          "`<p style=\"font-size:16; font-family:Arial;\">`",
+          "`<p style=\"color=red; font=Arial; size=16;\">`",
+          "`<p style=\"color:red; font-family:Arial; font-size:16px;\">`",
+          "`<p style=\"font:Arial; color:red; 16px;\">`"
+        ],
+        ans: 2,
+        exp: "Thuộc tính CSS nội tuyến viết theo cú pháp `thuộc-tính: giá-trị;`, ngăn cách bằng dấu chấm phẩy: `color:red; font-family:Arial; font-size:16px;`."
+      },
+      {
+        id: "b8-mc-2", lesson: 8, orig: "Câu 2",
+        q: "Để tạo một đường kẻ ngang màu xám dày 2px, thẻ `<hr>` ta sẽ viết theo cách nào sau đây?",
+        options: [
+          "`<hr color=\"grey\" size=\"2px\">`",
+          "`<hr style=\"border:2 grey\">`",
+          "`<hr style=\"border:2px solid grey;\">`",
+          "`<hr style=\"2px grey\">`"
+        ],
+        ans: 2,
+        exp: "Thuộc tính rút gọn `border` gồm: độ dày (`2px`), kiểu nét (`solid`), màu sắc (`grey`)."
+      },
+      {
+        id: "b8-mc-3", lesson: 8, orig: "Câu 3",
+        q: "Khi cần làm nghiêng và đậm một đoạn văn bản, bạn nên sử dụng thẻ nào sau đây?",
+        options: [
+          "`<b>` và `<i>`",
+          "`<strong>` và `<em>`",
+          "`<big>` và `<u>`",
+          "`<div>` và `<p>`"
+        ],
+        ans: 1,
+        exp: "HTML5 khuyến khích dùng `<strong>` (in đậm mang ý nghĩa nhấn mạnh quan trọng) và `<em>` (in nghiêng nhấn mạnh) thay cho `<b>`, `<i>`."
+      },
+      {
+        id: "b8-mc-4", lesson: 8, orig: "Câu 4",
+        q: "Để căn giữa đoạn văn bản trong HTML, trong thẻ `<p>` ta sẽ viết theo cách nào sau đây?",
+        options: [
+          "`<p center>`",
+          "`<p style=\"text-align:center;\">`",
+          "`<p align=\"middle\">`",
+          "`<p style=\"center\">`"
+        ],
+        ans: 1,
+        exp: "Thuộc tính CSS căn lề ngang cho văn bản là `text-align` với giá trị `center`."
+      },
+      {
+        id: "b8-mc-5", lesson: 8, orig: "Câu 5",
+        q: "Nếu muốn đoạn văn bản nằm trong khối `<div>` có viền màu xanh dương dày 3px, bạn sẽ viết mã nào sau đây?",
+        options: [
+          "`<div border=\"blue 3px\">`",
+          "`<div style=\"border:blue solid 3;\">`",
+          "`<div style=\"border:3px solid blue;\">`",
+          "`<div color=\"blue\" border=\"3px\">`"
+        ],
+        ans: 2,
+        exp: "Cú pháp đúng là `style=\"border:3px solid blue;\"` (có đơn vị `px` cho độ dày và kiểu viền `solid`)."
+      },
+      {
+        id: "b8-mc-6", lesson: 8, orig: "Câu 6",
+        q: "Để giảm cỡ chữ, em sử dụng thẻ nào sau đây trong HTML?",
+        options: ["`<small>`", "`<downsize>`", "`<sup>`", "`<figure>`"],
+        ans: 0,
+        exp: "Thẻ `<small>` dùng để hiển thị văn bản với cỡ chữ nhỏ hơn cỡ chữ thông thường."
+      },
+      {
+        id: "b8-mc-7", lesson: 8, orig: "Câu 7",
+        q: "Đoạn mã HTML nào sau đây để hiển thị công thức H[[sub:2]]SO[[sub:4]]?",
+        options: [
+          "`<p>H<sup>2</sup>SO<sup>4</sup></p>`",
+          "`<p>H<small>2</small>SO<small>4</small></p>`",
+          "`<p>H<sub>2</sub>SO<sub>4</sub></p>`",
+          "`<p>H<down>2</down>SO<down>4</down></p>`"
+        ],
+        ans: 2,
+        exp: "Thẻ `<sub>` (subscript) tạo chỉ số dưới, còn `<sup>` (superscript) tạo chỉ số trên (số mũ)."
+      },
+      {
+        id: "b8-mc-8", lesson: 8, orig: "Câu 8",
+        q: "Trong HTML5, thẻ nào sau đây dùng để đánh dấu xoá (bằng nét gạch giữa chữ)?",
+        options: ["`<u>`", "`<del>`", "`<cut>`", "`<remove>`"],
+        ans: 1,
+        exp: "Thẻ `<del>` biểu diễn nội dung đã bị xoá và hiển thị bằng nét gạch ngang giữa chữ."
+      },
+      {
+        id: "b8-mc-9", lesson: 8, orig: "Câu 9",
+        q: "Trong HTML5, đoạn mã nào sau đây dùng để hiển thị dòng chữ [[u:Note]] là?",
+        options: [
+          "`<p><u>Note</u></p>`",
+          "`<p style=\"font-decoration:underline\">Note</p>`",
+          "`<p style=\"text-decoration:underline\">Note</p>`",
+          "`<p style=\"font-style:underline\">Note</p>`"
+        ],
+        ans: 2,
+        exp: "Trong HTML5 (SGK Tin học 12), việc gạch chân văn bản được khuyến khích thực hiện bằng thuộc tính CSS `text-decoration:underline` thay vì thẻ `<u>`."
+      },
+      {
+        id: "b8-mc-10", lesson: 8, orig: "Câu 10",
+        q: "Để định dạng kiểu chữ đậm và chữ màu đỏ cho tiêu đề “Lịch sử phát triển HTML”, cần viết mã HTML theo cách nào sau đây?",
+        options: [
+          "`<h1 style=\"color:red\"><em>Lịch sử phát triển của HTML</em></h1>`",
+          "`<h1 style=\"color:rgb(205, 0, 0)\"><b>Lịch sử phát triển của HTML</b></h1>`",
+          "`<p style=\"color:red\"><strong>Lịch sử phát triển của HTML</strong></p>`",
+          "`<h1 style=\"color:red\"><strong>Lịch sử phát triển của HTML</strong></h1>`"
+        ],
+        ans: 3,
+        exp: "Tiêu đề dùng thẻ `<h1>`, màu đỏ thuần dùng `color:red` (không phải `rgb(205,0,0)`), in đậm dùng thẻ `<strong>`."
+      },
+      {
+        id: "b8-mc-11", lesson: 8, orig: "Câu 11",
+        q: "Để đưa tiêu đề “Lịch sử phát triển HTML” ra giữa trang, cần viết mã HTML theo cách nào sau đây?",
+        options: [
+          "`<h1 style=\"text-align:center\">Lịch sử phát triển của HTML</h1>`",
+          "`<h1 style=\"text-position:center\">Lịch sử phát triển của HTML</h1>`",
+          "`<h1 style=\"vertical-align:center\">Lịch sử phát triển của HTML</h1>`",
+          "`<h1 style=\"text-decoration\">Lịch sử phát triển của HTML</h1>`"
+        ],
+        ans: 0,
+        exp: "Căn giữa tiêu đề theo chiều ngang sử dụng `style=\"text-align:center\"`."
+      },
+
+      // ==================== BÀI 9 (11 câu) ====================
+      {
+        id: "b9-mc-1", lesson: 9, orig: "Câu 1",
+        q: "Thẻ HTML dùng để tạo các ô dữ liệu trong bảng là thẻ nào sau đây?",
+        options: ["`<td>`", "`<th>`", "`<table>`", "`<tr>`"],
+        ans: 0,
+        exp: "`<td>` (table data) tạo ô dữ liệu; `<th>` tạo ô tiêu đề; `<tr>` tạo hàng; `<table>` tạo bảng."
+      },
+      {
+        id: "b9-mc-2", lesson: 9, orig: "Câu 2",
+        q: "Khi định dạng tạo khung bảng, thuộc tính nhỏ **độ_dày** của thuộc tính con **border** trong thuộc tính **style** được đặt theo đơn vị/thuộc tính nào sau đây?",
+        options: ["`%`", "`px`", "`mm`", "`pt`"],
+        ans: 1,
+        exp: "Theo SGK Tin học 12, độ dày viền khung bảng thường được đặt theo đơn vị pixel (`px`), ví dụ `border: 1px solid`."
+      },
+      {
+        id: "b9-mc-3", lesson: 9, orig: "Câu 3",
+        q: "Khi định dạng tạo khung bảng, thuộc tính nhỏ **kiểu_viền** của thuộc tính con **border** trong thuộc tính **style** **không** nhận giá trị nào sau đây?",
+        options: ["`None`", "`Dotted`", "`Shadow`", "`Solid`"],
+        ans: 2,
+        exp: "Các kiểu viền hợp lệ của `border-style` gồm `none`, `dotted`, `dashed`, `solid`, `double`, `groove`, `ridge`, `inset`, `outset`. `Shadow` không phải kiểu viền."
+      },
+      {
+        id: "b9-mc-4", lesson: 9, orig: "Câu 6",
+        q: "Thuộc tính nào sau đây dùng để chọn kiểu đánh số trong danh sách có thứ tự?",
+        options: ["`list-style-type`", "`start`", "`type`", "`order-style`"],
+        ans: 2,
+        exp: "Thẻ `<ol>` dùng thuộc tính `type` (`1`, `A`, `a`, `I`, `i`) để chọn kiểu đánh số, và thuộc tính `start` để chọn giá trị bắt đầu."
+      },
+      {
+        id: "b9-mc-5", lesson: 9, orig: "Câu 7",
+        q: "Thẻ `<table>` trong HTML dùng để thực hiện việc gì sau đây?",
+        options: ["Tạo bảng.", "Tạo danh sách có thứ tự.", "Tạo danh sách mô tả.", "Tạo tiêu đề."],
+        ans: 0,
+        exp: "Cặp thẻ `<table>...</table>` định nghĩa một bảng dữ liệu trong HTML."
+      },
+      {
+        id: "b9-mc-6", lesson: 9, orig: "Câu 8",
+        q: "Thẻ `<tr>` trong HTML có tác dụng nào sau đây?",
+        options: ["Tạo bảng.", "Tạo ô dữ liệu.", "Tạo hàng trong bảng.", "Tạo tiêu đề bảng."],
+        ans: 2,
+        exp: "`<tr>` viết tắt của *table row*, dùng để tạo một hàng trong bảng."
+      },
+      {
+        id: "b9-mc-7", lesson: 9, orig: "Câu 9",
+        q: "Để tạo ô tiêu đề trong bảng HTML, thẻ nào sau đây được dùng?",
+        options: ["`<td>`", "`<th>`", "`<caption>`", "`<header>`"],
+        ans: 1,
+        exp: "`<th>` (*table header*) tạo ô tiêu đề trong bảng (mặc định in đậm và căn giữa)."
+      },
+      {
+        id: "b9-mc-8", lesson: 9, orig: "Câu 10",
+        q: "Thuộc tính nào sau đây dùng để gộp ô theo hàng trong bảng HTML?",
+        options: ["`colspan`", "`merge`", "`width`", "`rowspan`"],
+        ans: 3,
+        exp: "`rowspan` gộp nhiều ô theo chiều dọc (nhiều hàng); `colspan` gộp nhiều ô theo chiều ngang (nhiều cột)."
+      },
+      {
+        id: "b9-mc-9", lesson: 9, orig: "Câu 11",
+        q: "Để tạo phần tiêu đề cho bảng, thẻ nào sau đây được dùng ngay sau thẻ `<table>`?",
+        options: ["`<caption>`", "`<header>`", "`<title>`", "`<head>`"],
+        ans: 0,
+        exp: "Thẻ `<caption>` đặt ngay sau thẻ mở `<table>` để hiển thị tên/tiêu đề của bảng."
+      },
+      {
+        id: "b9-mc-10", lesson: 9, orig: "Câu 12",
+        q: "Để xác định kiểu kí tự đầu dòng trong danh sách không có thứ tự, thuộc tính nào sau đây được dùng?",
+        options: ["`start`", "`type`", "`list-style-type`", "`text-align`"],
+        ans: 2,
+        exp: "Trong HTML5, kiểu kí tự đầu dòng của `<ul>` được chỉnh qua thuộc tính CSS `list-style-type` (`disc`, `circle`, `square`, `none`)."
+      },
+      {
+        id: "b9-mc-11", lesson: 9, orig: "Câu 13",
+        q: "Để tạo danh sách có thứ tự bắt đầu từ chữ cái 'C', bạn sẽ sử dụng mã nào sau đây trong thẻ `<ol>`?",
+        options: [
+          "`<ol start=\"C\">`",
+          "`<ol start=\"3\" type=\"C\">`",
+          "`<ol start=\"3\" type=\"A\">`",
+          "`<ol type=\"C\" start=\"2\">`"
+        ],
+        ans: 2,
+        exp: "`type=\"A\"` chọn kiểu chữ cái in hoa (A, B, C...), và `start=\"3\"` luôn nhận số nguyên nên bắt đầu từ chữ cái thứ 3 là 'C'."
+      },
+
+      // ==================== BÀI 10 (12 câu) ====================
+      {
+        id: "b10-mc-1", lesson: 10, orig: "Câu 1",
+        q: "Thẻ nào sau đây trong HTML được dùng để tạo liên kết?",
+        options: ["`<b>`", "`<i>`", "`<a>`", "`<l>`"],
+        ans: 2,
+        exp: "Thẻ `<a>` (*anchor*) dùng để tạo siêu liên kết trong HTML."
+      },
+      {
+        id: "b10-mc-2", lesson: 10, orig: "Câu 2",
+        q: "Trường hợp liên kết nào sau đây là liên kết ngoài?",
+        options: [
+          "Liên kết từ một trang web tới một trang web khác trên Internet.",
+          "Liên kết tới trang web thuộc thư mục khác, dưới hai (hay nhiều) cấp.",
+          "Liên kết tới vị trí khác trong cùng trang web.",
+          "Liên kết tới trang web cùng thư mục."
+        ],
+        ans: 0,
+        exp: "Liên kết ngoài trỏ đến tài nguyên thuộc một trang web/tên miền khác trên Internet (thường dùng đường dẫn tuyệt đối)."
+      },
+      {
+        id: "b10-mc-3", lesson: 10, orig: "Câu 3",
+        q: "Trong trường hợp trang web liên kết tới thuộc thư mục khác và ở mức trên, ta sử dụng các kí tự nào sau đây khi viết đường dẫn?",
+        options: ["`\"..\"`", "`\"../\"`", "`\"./\"`", "`\"/..\"`"],
+        ans: 1,
+        exp: "Kí tự `../` dùng để lùi lên một cấp thư mục cha trong đường dẫn tương đối."
+      },
+      {
+        id: "b10-mc-4", lesson: 10, orig: "Câu 4",
+        q: "Thẻ HTML nào sau đây dùng để hiển thị ảnh trong trang web?",
+        options: ["`<image>`", "`<pic>`", "`<img>`", "`<photo>`"],
+        ans: 2,
+        exp: "Thẻ `<img>` là thẻ đơn dùng để chèn và hiển thị hình ảnh trên trang web."
+      },
+      {
+        id: "b10-mc-5", lesson: 10, orig: "Câu 5",
+        q: "Thẻ nào sau đây được dùng để tạo siêu liên kết trong HTML?",
+        options: ["`<link>`", "`<ul>`", "`<a>`", "`<img>`"],
+        ans: 2,
+        exp: "Thẻ `<a>` tạo siêu liên kết để người dùng bấm chuyển trang; còn `<link>` dùng trong `<head>` để liên kết tài nguyên ngoài như tệp CSS."
+      },
+      {
+        id: "b10-mc-6", lesson: 10, orig: "Câu 6",
+        q: "Thuộc tính nào sau đây của thẻ `<a>` dùng để chỉ định URL của liên kết?",
+        options: ["`src`", "`link`", "`href`", "`path`"],
+        ans: 2,
+        exp: "`href` (*Hypertext Reference*) chỉ định địa chỉ URL đích của liên kết."
+      },
+      {
+        id: "b10-mc-7", lesson: 10, orig: "Câu 7",
+        q: "Trong HTML, để liên kết tới một trang web trong cùng thư mục, bạn dùng mã nào sau đây?",
+        options: [
+          "`href=\"/tên_tệp.html\"`",
+          "`href=\"tên_tệp.html\"`",
+          "`href=\"http://tên_tệp.html\"`",
+          "`href=\"folder/tên_tệp.html\"`"
+        ],
+        ans: 1,
+        exp: "Khi hai tệp nằm trong cùng thư mục, chỉ cần ghi trực tiếp tên tệp: `href=\"tên_tệp.html\"`."
+      },
+      {
+        id: "b10-mc-8", lesson: 10, orig: "Câu 8",
+        q: "Thẻ nào dưới đây giúp tạo liên kết đến hình ảnh trong HTML?",
+        options: [
+          "`<a href=\"image.jpg\">`",
+          "`<img href=\"image.jpg\">`",
+          "`<a href=\"image.jpg\"><img src=\"image.jpg\"></a>`",
+          "`<link href=\"image.jpg\">`"
+        ],
+        ans: 2,
+        exp: "Bọc thẻ `<img src=\"image.jpg\">` bên trong cặp thẻ `<a href=\"image.jpg\">...</a>` tạo liên kết bằng hình ảnh đầy đủ thẻ đóng."
+      },
+      {
+        id: "b10-mc-9", lesson: 10, orig: "Câu 9",
+        q: "Đường dẫn nào sau đây đúng để tạo liên kết từ trang `index.html` đến trang `info.html` trong thư mục con “data”?",
+        options: [
+          "`href=\"info.html/data\"`",
+          "`href=\"index.html/data/info.html\"`",
+          "`href=\"data\\info.html\"`",
+          "`href=\"data/info.html\"`"
+        ],
+        ans: 3,
+        exp: "Đường dẫn web sử dụng dấu gạch chéo thuận `/` theo thứ tự `tên_thư_mục_con/tên_tệp`: `data/info.html`."
+      },
+      {
+        id: "b10-mc-10", lesson: 10, orig: "Câu 10",
+        q: "Khi muốn tạo một liên kết đến một trang web khác, bạn cần sử dụng URL nào sau đây?",
+        options: [
+          "URL có ký tự “#” ở đầu.",
+          "URL không có phần mở rộng.",
+          "URL tuyệt đối với giao thức đầy đủ.",
+          "URL với dấu chấm ở đầu."
+        ],
+        ans: 2,
+        exp: "Liên kết tới website khác trên Internet cần đường dẫn tuyệt đối kèm giao thức đầy đủ (ví dụ `https://...`)."
+      },
+      {
+        id: "b10-mc-11", lesson: 10, orig: "Câu 11",
+        q: "Để tạo một liên kết đến id “Thong_tin” trong cùng trang, bạn dùng mã nào sau đây?",
+        options: [
+          "`href=\"Thong_tin\"`",
+          "`href=\"id_Thong_tin\"`",
+          "`href=\"#Thong_tin\"`",
+          "`href=\"/Thong_tin\"`"
+        ],
+        ans: 2,
+        exp: "Liên kết nội bộ tới một vị trí có mã định danh `id` trong cùng trang dùng dấu `#` phía trước tên `id`: `href=\"#Thong_tin\"`."
+      },
+      {
+        id: "b10-mc-12", lesson: 10, orig: "Câu 12",
+        q: "Để tạo một liên kết đến trang `\"contact.html\"` nằm trong thư mục cha của trang hiện tại, bạn sẽ viết mã nào sau đây?",
+        options: [
+          "`href=\"/contact.html\"`",
+          "`href=\"contact.html\"`",
+          "`href=\"subfolder/contact.html\"`",
+          "`href=\"../contact.html\"`"
+        ],
+        ans: 3,
+        exp: "Dùng `../` để đi ngược lên thư mục cha rồi đến tệp `contact.html`."
+      },
+
+      // ==================== BÀI 11 (13 câu) ====================
+      {
+        id: "b11-mc-1", lesson: 11, orig: "Câu 1",
+        q: "Thẻ nào sau đây được sử dụng để chèn ảnh vào trang web?",
+        options: ["`<image>`", "`<video>`", "`<img>`", "`<a>`"],
+        ans: 2,
+        exp: "Thẻ `<img>` dùng để chèn ảnh vào trang web."
+      },
+      {
+        id: "b11-mc-2", lesson: 11, orig: "Câu 2",
+        q: "Thuộc tính nào sau đây của thẻ `<img>` chỉ đường dẫn đến tệp ảnh?",
+        options: ["`alt`", "`href`", "`src`", "`link`"],
+        ans: 2,
+        exp: "Thuộc tính `src` (*source*) chỉ định đường dẫn đến tệp ảnh cần hiển thị."
+      },
+      {
+        id: "b11-mc-3", lesson: 11, orig: "Câu 3",
+        q: "Định dạng ảnh nào sau đây **không** được hỗ trợ trực tiếp trên web?",
+        options: ["PNG", "TIFF", "JPEG", "WebP"],
+        ans: 1,
+        exp: "Định dạng TIFF không được các trình duyệt web phổ biến hỗ trợ hiển thị trực tiếp (thường dùng trong in ấn chuyên nghiệp)."
+      },
+      {
+        id: "b11-mc-4", lesson: 11, orig: "Câu 4",
+        q: "Thuộc tính nào sau đây của thẻ `<img>` dùng để hiển thị văn bản thay thế khi ảnh bị lỗi?",
+        options: ["`title`", "`alt`", "`src`", "`caption`"],
+        ans: 1,
+        exp: "Thuộc tính `alt` (*alternative text*) hiển thị nội dung mô tả thay thế khi trình duyệt không tải được ảnh và hỗ trợ trình đọc màn hình."
+      },
+      {
+        id: "b11-mc-5", lesson: 11, orig: "Câu 5",
+        q: "Thẻ nào sau đây được dùng để chèn video vào trang web?",
+        options: ["`<audio>`", "`<img>`", "`<video>`", "`<iframe>`"],
+        ans: 2,
+        exp: "Thẻ `<video>` dùng để nhúng và phát tệp video trực tiếp trên trang web."
+      },
+      {
+        id: "b11-mc-6", lesson: 11, orig: "Câu 6",
+        q: "Định dạng video nào sau đây được hỗ trợ trên hầu hết các trình duyệt?",
+        options: ["AVI", "MP4", "MOV", "MKV"],
+        ans: 1,
+        exp: "MP4 (và WebM) là định dạng video web phổ biến nhất, trong đó MP4 được hỗ trợ rộng rãi trên hầu hết trình duyệt."
+      },
+      {
+        id: "b11-mc-7", lesson: 11, orig: "Câu 7",
+        q: "Thẻ nào sau đây dùng để chèn âm thanh vào trang web?",
+        options: ["`<video>`", "`<audio>`", "`<img>`", "`<iframe>`"],
+        ans: 1,
+        exp: "Thẻ `<audio>` dùng để nhúng âm thanh (như `.mp3`, `.ogg`, `.wav`) vào trang web."
+      },
+      {
+        id: "b11-mc-8", lesson: 11, orig: "Câu 8",
+        q: "Thuộc tính nào sau đây của thẻ `<video>` giúp hiển thị các nút điều khiển như nút phát/tạm dừng?",
+        options: ["`autoplay`", "`src`", "`controls`", "`muted`"],
+        ans: 2,
+        exp: "Thuộc tính `controls` hiển thị thanh điều khiển (phát/tạm dừng, âm lượng, tua thời gian, toàn màn hình)."
+      },
+      {
+        id: "b11-mc-9", lesson: 11, orig: "Câu 9",
+        q: "Để chèn khung nội tuyến vào trang web, bạn sử dụng thẻ nào sau đây?",
+        options: ["`<video>`", "`<div>`", "`<iframe>`", "`<img>`"],
+        ans: 2,
+        exp: "`<iframe>` (*inline frame*) tạo khung nội tuyến để nhúng một tài nguyên/trang web khác vào trang hiện tại."
+      },
+      {
+        id: "b11-mc-10", lesson: 11, orig: "Câu 10",
+        q: "Thuộc tính nào sau đây của thẻ `<iframe>` chỉ định đường dẫn đến nội dung hiển thị trong khung?",
+        options: ["`href`", "`link`", "`src`", "`alt`"],
+        ans: 2,
+        exp: "Tương tự `<img>`, `<video>`, `<audio>`, thẻ `<iframe>` sử dụng thuộc tính `src` để chỉ định đường dẫn nguồn."
+      },
+      {
+        id: "b11-mc-11", lesson: 11, orig: "Câu 11",
+        q: "Phương án nào sau đây là định dạng tệp ảnh đồ hoạ vectơ?",
+        options: ["TIFF", "GIF", "EPS", "JPEG"],
+        ans: 2,
+        exp: "EPS (và SVG, AI) là định dạng ảnh đồ hoạ vectơ; còn TIFF, GIF, JPEG là định dạng ảnh bitmap (raster)."
+      },
+      {
+        id: "b11-mc-12", lesson: 11, orig: "Câu 12",
+        q: "Thuộc tính nào sau đây của thẻ `<img>` là bắt buộc?",
+        options: ["`src`", "`url`", "`sizes`", "`alt`"],
+        ans: 0,
+        exp: "Theo SGK Tin học 12, `src` là thuộc tính bắt buộc của thẻ `<img>` để chỉ rõ nguồn tệp ảnh cần chèn."
+      },
+      {
+        id: "b11-mc-13", lesson: 11, orig: "Câu 13",
+        q: "Phương án nào sau đây là một định dạng tệp video?",
+        options: ["`wav`", "`webm`", "`ogg`", "`flac`"],
+        ans: 1,
+        exp: "`webm` là định dạng video cho web; còn `wav`, `flac` (và phổ biến `ogg` trong âm thanh) là định dạng âm thanh."
+      },
+
+      // ==================== BÀI 12 (15 câu) ====================
+      {
+        id: "b12-mc-1", lesson: 12, orig: "Câu 1",
+        q: "Phần tử nào sau đây của biểu mẫu xác định vùng nhập dữ liệu?",
+        options: ["`name`", "`label`", "`textarea`", "`input`"],
+        ans: 3,
+        exp: "Phần tử `input` dùng để tạo vùng nhập dữ liệu đa dạng trong biểu mẫu (văn bản, mật khẩu, nút chọn, hộp kiểm...)."
+      },
+      {
+        id: "b12-mc-2", lesson: 12, orig: "Câu 2",
+        q: "Kiểu dữ liệu `input` của ô nhập minh hoạ bên dưới là kiểu nào sau đây?",
+        visual: "password-box",
+        options: ["`radio`", "`password`", "`text`", "`file`"],
+        ans: 1,
+        exp: "`type=\"password\"` ẩn các ký tự người dùng gõ bằng dấu chấm tròn (`••••••`) để bảo mật mật khẩu."
+      },
+      {
+        id: "b12-mc-3", lesson: 12, orig: "Câu 3",
+        q: "Biểu mẫu web dùng để thực hiện công việc gì sau đây?",
+        options: [
+          "Tạo kiểu cho trang web.",
+          "Thu thập dữ liệu từ người dùng.",
+          "Lưu trữ trang web.",
+          "Định dạng văn bản."
+        ],
+        ans: 1,
+        exp: "Biểu mẫu (`<form>`) cung cấp giao diện để thu thập thông tin/dữ liệu do người dùng nhập và gửi đi xử lý."
+      },
+      {
+        id: "b12-mc-4", lesson: 12, orig: "Câu 4",
+        q: "Thẻ nào sau đây được sử dụng để tạo biểu mẫu trong HTML?",
+        options: ["`<input>`", "`<form>`", "`<label>`", "`<textarea>`"],
+        ans: 1,
+        exp: "Thẻ `<form>` bao bọc và định nghĩa toàn bộ biểu mẫu HTML."
+      },
+      {
+        id: "b12-mc-5", lesson: 12, orig: "Câu 5",
+        q: "Phần tử nào sau đây xác định vùng nhập dữ liệu trong biểu mẫu?",
+        options: ["`<form>`", "`<input>`", "`<select>`", "`<legend>`"],
+        ans: 1,
+        exp: "Phần tử `<input>` xác định các vùng nhập liệu cơ bản trong biểu mẫu."
+      },
+      {
+        id: "b12-mc-6", lesson: 12, orig: "Câu 6",
+        q: "Thuộc tính `type` trong thẻ `<input>` dùng để làm việc gì sau đây?",
+        options: [
+          "Định dạng văn bản nhập vào.",
+          "Xác định loại dữ liệu trong vùng nhập.",
+          "Tạo nhãn cho biểu mẫu.",
+          "Tạo danh sách chọn."
+        ],
+        ans: 1,
+        exp: "Thuộc tính `type` quyết định kiểu điều khiển/loại dữ liệu của `<input>` như `text`, `password`, `radio`, `checkbox`, `submit`..."
+      },
+      {
+        id: "b12-mc-7", lesson: 12, orig: "Câu 7",
+        q: "Thẻ nào sau đây tạo danh sách chọn trong biểu mẫu?",
+        options: ["`<input>`", "`<textarea>`", "`<select>`", "`<legend>`"],
+        ans: 2,
+        exp: "Thẻ `<select>` kết hợp với các thẻ `<option>` bên trong tạo danh sách chọn thả xuống (dropdown)."
+      },
+      {
+        id: "b12-mc-8", lesson: 12, orig: "Câu 8",
+        q: "Phần tử nào sau đây được sử dụng để xác định một vùng nhập văn bản có nhiều dòng?",
+        options: ["`<input>`", "`<form>`", "`<textarea>`", "`<label>`"],
+        ans: 2,
+        exp: "Thẻ `<textarea>` tạo ô nhập văn bản nhiều dòng (có thể quy định số dòng `rows` và số cột `cols`)."
+      },
+      {
+        id: "b12-mc-9", lesson: 12, orig: "Câu 9",
+        q: "Thuộc tính nào sau đây trong thẻ `<input>` dùng để nhập địa chỉ email?",
+        options: ["`type=\"url\"`", "`type=\"text\"`", "`type=\"tel\"`", "`type=\"email\"`"],
+        ans: 3,
+        exp: "`type=\"email\"` tạo trường nhập email có kiểm tra định dạng địa chỉ email cơ bản."
+      },
+      {
+        id: "b12-mc-10", lesson: 12, orig: "Câu 10",
+        q: "Thẻ nào sau đây dùng để nhóm các phần tử trong biểu mẫu thành một nhóm có khung bao quanh?",
+        options: ["`<form>`", "`<legend>`", "`<fieldset>`", "`<textarea>`"],
+        ans: 2,
+        exp: "Thẻ `<fieldset>` gom các điều khiển liên quan lại trong một khung viền, thường đi cùng `<legend>` để đặt tiêu đề cho khung."
+      },
+      {
+        id: "b12-mc-11", lesson: 12, orig: "Câu 11",
+        q: "Để nhập số điện thoại, bạn dùng thuộc tính nào sau đây cho thẻ `<input>`?",
+        options: ["`type=\"number\"`", "`type=\"tel\"`", "`type=\"text\"`", "`type=\"url\"`"],
+        ans: 1,
+        exp: "`type=\"tel\"` (*telephone*) dành riêng cho trường nhập số điện thoại."
+      },
+      {
+        id: "b12-mc-12", lesson: 12, orig: "Câu 12",
+        q: "Thuộc tính `name` trong thẻ `<input>` có chức năng gì sau đây?",
+        options: [
+          "Tạo đường dẫn đến máy chủ.",
+          "Tham chiếu đến dữ liệu nhập để xử lý hoặc gửi đến máy chủ.",
+          "Thay đổi kiểu nhập dữ liệu.",
+          "Thay đổi màu sắc biểu mẫu."
+        ],
+        ans: 1,
+        exp: "Thuộc tính `name` đặt tên biến cho dữ liệu của trường nhập khi biểu mẫu gửi dữ liệu lên máy chủ (hoặc nhóm các nút `radio`)."
+      },
+      {
+        id: "b12-mc-13", lesson: 12, orig: "Câu 13",
+        q: "Khi sử dụng `<fieldset>` và `<legend>`, phần tử `<legend>` có tác dụng gì sau đây?",
+        options: [
+          "Để tạo đường viền cho biểu mẫu.",
+          "Để cung cấp tiêu đề cho nhóm phần tử trong `<fieldset>`.",
+          "Để làm đậm văn bản trong biểu mẫu.",
+          "Để định dạng màu sắc cho nhóm phần tử."
+        ],
+        ans: 1,
+        exp: "`<legend>` hiển thị nhãn tiêu đề nằm ngay trên đường viền của khối `<fieldset>`."
+      },
+      {
+        id: "b12-mc-14", lesson: 12, orig: "Câu 14",
+        q: "Em sử dụng cặp thẻ HTML nào sau đây để tạo biểu mẫu?",
+        options: ["`<table></table>`", "`<form></form>`", "`<iframe></iframe>`", "`<model></model>`"],
+        ans: 1,
+        exp: "Cặp thẻ `<form></form>` dùng để tạo biểu mẫu trong HTML."
+      },
+      {
+        id: "b12-mc-15", lesson: 12, orig: "Câu 22",
+        q: "Đoạn mã HTML để tạo kiểu `input` minh hoạ dưới đây là:",
+        visual: "radio-group",
+        isCodeOptions: true,
+        options: [
+          "<input type=\"checkbox\" value=\"HTML\">\n<label for=\"html\">HTML</label>\n<br>\n<input type=\"checkbox\" value=\"CSS\">\n<label for=\"css\">CSS</label>\n<br>\n<input type=\"checkbox\" value=\"JavaScript\">\n<label for=\"javascript\">JavaScript</label>",
+          "<input type=\"button\" value=\"HTML\">\n<label for=\"html\">HTML</label>\n<hr>\n<input type=\"button\" value=\"CSS\">\n<label for=\"css\">CSS</label>\n<hr>\n<input type=\"button\" value=\"JavaScript\">\n<label for=\"javascript\">JavaScript</label>",
+          "<input type=\"submit\" value=\"HTML\">\n<label for=\"html\">HTML</label>\n<hr>\n<input type=\"submit\" value=\"CSS\">\n<label for=\"css\">CSS</label>\n<hr>\n<input type=\"submit\" value=\"JavaScript\">\n<label for=\"javascript\">JavaScript</label>",
+          "<input type=\"radio\" value=\"HTML\">\n<label for=\"html\">HTML</label>\n<br>\n<input type=\"radio\" value=\"CSS\">\n<label for=\"css\">CSS</label>\n<br>\n<input type=\"radio\" value=\"JavaScript\">\n<label for=\"javascript\">JavaScript</label>"
+        ],
+        ans: 3,
+        exp: "Các nút tròn chọn một lựa chọn là `type=\"radio\"`, ngăn cách xuống dòng bằng thẻ `<br>` (không có đường kẻ ngang `<hr>`)."
+      },
+
+      // ==================== BÀI 13 (10 câu) ====================
+      {
+        id: "b13-mc-1", lesson: 13, orig: "Câu 1",
+        q: "Các mẫu định dạng CSS được đặt trong cặp thẻ nào sau đây của tệp HTML?",
+        options: ["`<title></title>`", "`<style></style>`", "`<body></body>`", "`<meta></meta>`"],
+        ans: 1,
+        exp: "Khi viết CSS trong tệp HTML (CSS trong), các mẫu định dạng được đặt bên trong cặp thẻ `<style></style>` (thường trong `<head>`)."
+      },
+      {
+        id: "b13-mc-2", lesson: 13, orig: "Câu 2",
+        q: "Phương án nào sau đây **không** phải là một cách thiết lập CSS?",
+        options: ["CSS ngoại tuyến.", "CSS ngoài.", "CSS trong.", "CSS nội tuyến."],
+        ans: 0,
+        exp: "Có 3 cách thiết lập CSS: CSS trong (*internal*), CSS ngoài (*external*) và CSS nội tuyến (*inline*). Không có “CSS ngoại tuyến”."
+      },
+      {
+        id: "b13-mc-3", lesson: 13, orig: "Câu 3",
+        q: "Vùng mô tả (declaration block) của một mẫu định dạng CSS có dạng như thế nào?",
+        options: [
+          "`{thuộc tính=giá trị;}`",
+          "`{thuộc tính: giá trị,}`",
+          "`{thuộc tính: giá trị;}`",
+          "`{thuộc tính-giá trị,}`"
+        ],
+        ans: 2,
+        exp: "Vùng mô tả đặt trong cặp ngoặc nhọn `{ }`, giữa thuộc tính và giá trị là dấu hai chấm `:`, kết thúc mỗi khai báo bằng dấu chấm phẩy `;`."
+      },
+      {
+        id: "b13-mc-4", lesson: 13, orig: "Câu 4",
+        q: "CSS có vai trò nào sau đây trong thiết kế trang web?",
+        options: [
+          "Tạo nội dung cho trang web.",
+          "Định dạng và trình bày nội dung trang web.",
+          "Lưu trữ dữ liệu trang web.",
+          "Tạo liên kết giữa các trang."
+        ],
+        ans: 1,
+        exp: "HTML tạo cấu trúc và nội dung, còn CSS tách biệt phần định dạng và trình bày giao diện trang web."
+      },
+      {
+        id: "b13-mc-5", lesson: 13, orig: "Câu 5",
+        q: "Cấu trúc CSS bao gồm những phần nào sau đây?",
+        options: [
+          "Bộ chọn và nhãn.",
+          "Định dạng và giá trị.",
+          "Bộ chọn và vùng mô tả.",
+          "Thẻ và nội dung."
+        ],
+        ans: 2,
+        exp: "Một mẫu định dạng CSS chuẩn gồm 2 phần: **bộ chọn** (*selector*) và **vùng mô tả** (*declaration block*)."
+      },
+      {
+        id: "b13-mc-6", lesson: 13, orig: "Câu 6",
+        q: "Để định dạng CSS trong tệp HTML, các mẫu CSS được đặt trong thẻ nào sau đây?",
+        options: ["`<link>`", "`<style>`", "`<script>`", "`<meta>`"],
+        ans: 1,
+        exp: "CSS trong được đặt bên trong thẻ `<style>`."
+      },
+      {
+        id: "b13-mc-7", lesson: 13, orig: "Câu 7",
+        q: "Mẫu CSS căn lề giữa cho tất cả các thẻ `h1` là mẫu nào sau đây?",
+        options: [
+          "`h1 {text-index: center;}`",
+          "`h1 {text-position: center;}`",
+          "`h1 {text-indent: center;}`",
+          "`h1 {text-align: center;}`"
+        ],
+        ans: 3,
+        exp: "Thuộc tính căn lề văn bản trong CSS là `text-align: center;`."
+      },
+      {
+        id: "b13-mc-8", lesson: 13, orig: "Câu 8",
+        q: "Mẫu CSS gồm hai quy định, chữ màu nâu và cỡ chữ 12 cho tất cả các thẻ `p` là mẫu nào sau đây?",
+        options: [
+          "`p {font-color: brown; font-size: 12px;}`",
+          "`p {color: brown; text-size: 12px;}`",
+          "`p {color: brown; font-size: 12px;}`",
+          "`p {text-color: brown; font-size: 12px;}`"
+        ],
+        ans: 2,
+        exp: "Trong CSS, màu chữ là `color` (không phải `font-color`/`text-color`) và cỡ chữ là `font-size`."
+      },
+      {
+        id: "b13-mc-9", lesson: 13, orig: "Câu 9",
+        q: "Mẫu CSS dùng để định dạng chữ in nghiêng cho tất cả các thẻ `q` là mẫu nào sau đây?",
+        options: [
+          "`q {font-size: italics;}`",
+          "`q {font-weight: italics;}`",
+          "`q {font-family: italics;}`",
+          "`q {font-style: italics;}`"
+        ],
+        ans: 3,
+        pdfErrata: "Đề cương gốc tô đỏ nhầm đáp án C (`font-family`). Đáp án đúng về mặt kiến thức là **D (`font-style`)** — và lưu ý chuẩn CSS viết giá trị là `italic` (không có chữ 's').",
+        exp: "Thuộc tính định dạng kiểu chữ in nghiêng là `font-style` (giá trị chuẩn trong CSS là `italic`). `font-family` chỉ dùng để chọn phông chữ."
+      },
+      {
+        id: "b13-mc-10", lesson: 13, orig: "Câu 10",
+        q: "Nếu muốn định dạng CSS để áp dụng đồng thời cho các thẻ `<h1>` và `<h2>` với màu chữ xanh lá, bạn sẽ dùng mã nào sau đây?",
+        options: [
+          "`h1 h2 {color: green;}`",
+          "`h1, h2 {color: green;}`",
+          "`h1; h2 {color: green;}`",
+          "`h1 + h2 {color: green;}`"
+        ],
+        ans: 1,
+        exp: "Để áp dụng cùng một quy tắc CSS cho nhiều bộ chọn độc lập, ta ngăn cách chúng bằng dấu phẩy `,`: `h1, h2 {color: green;}`."
+      },
+
+      // ==================== BÀI 14 (11 câu) ====================
+      {
+        id: "b14-mc-1", lesson: 14, orig: "Câu 1",
+        q: "Phương án nào sau đây là đơn vị đo tương đối?",
+        options: ["`pt`", "`in`", "`ex`", "`px`"],
+        ans: 2,
+        exp: "`ex`, `em`, `rem`, `%` là các đơn vị đo tương đối; còn `pt`, `in`, `cm`, `mm`, `px` được xếp vào nhóm đơn vị đo tuyệt đối (theo SGK Tin 12)."
+      },
+      {
+        id: "b14-mc-2", lesson: 14, orig: "Câu 2",
+        q: "Thuộc tính nào sau đây trong CSS dùng để chọn phông chữ cho văn bản?",
+        options: ["`font-size`", "`font-style`", "`font-family`", "`font-weight`"],
+        ans: 2,
+        exp: "`font-family` dùng để chọn phông chữ hoặc họ phông chữ cho văn bản."
+      },
+      {
+        id: "b14-mc-3", lesson: 14, orig: "Câu 3",
+        q: "Phông chữ `sans-serif` có đặc điểm gì sau đây?",
+        options: [
+          "Chữ có chân.",
+          "Chữ không chân.",
+          "Chữ chiều rộng đều nhau.",
+          "Chữ kiểu viết tay."
+        ],
+        ans: 1,
+        exp: "`serif` là chữ có chân, `sans-serif` là chữ không chân, `monospace` có chiều rộng các kí tự đều nhau, `cursive` là chữ viết tay."
+      },
+      {
+        id: "b14-mc-4", lesson: 14, orig: "Câu 4",
+        q: "Thuộc tính nào sau đây trong CSS dùng để thiết lập kích thước chữ?",
+        options: ["`font-family`", "`font-style`", "`font-size`", "`color`"],
+        ans: 2,
+        exp: "`font-size` thiết lập kích thước (cỡ chữ) của văn bản."
+      },
+      {
+        id: "b14-mc-5", lesson: 14, orig: "Câu 5",
+        q: "Thuộc tính nào dùng để thiết lập kiểu chữ nghiêng?",
+        options: ["`font-weight`", "`font-style`", "`font-family`", "`font-size`"],
+        ans: 1,
+        exp: "`font-style: italic;` dùng để thiết lập kiểu chữ nghiêng."
+      },
+      {
+        id: "b14-mc-6", lesson: 14, orig: "Câu 6",
+        q: "Giá trị nào sau đây của `font-weight` tạo kiểu chữ đậm?",
+        options: ["`normal`", "`bold`", "`italics`", "`light`"],
+        ans: 1,
+        exp: "`font-weight: bold;` (hoặc giá trị số `700`) tạo kiểu chữ đậm."
+      },
+      {
+        id: "b14-mc-7", lesson: 14, orig: "Câu 7",
+        q: "Thuộc tính nào sau đây trong CSS được dùng để trang trí dòng văn bản?",
+        options: ["`font-weight`", "`line-height`", "`text-decoration`", "`font-style`"],
+        ans: 2,
+        exp: "`text-decoration` tạo các đường trang trí như gạch chân (`underline`), gạch trên (`overline`), gạch ngang (`line-through`) hoặc bỏ gạch (`none`)."
+      },
+      {
+        id: "b14-mc-8", lesson: 14, orig: "Câu 8",
+        q: "Khi nào nên dùng `!important` trong CSS?",
+        options: [
+          "Khi muốn bỏ qua định dạng.",
+          "Khi muốn tạo định dạng chung cho nhiều phần tử.",
+          "Khi muốn một thuộc tính có ưu tiên cao nhất.",
+          "Khi muốn định dạng văn bản không bị thay đổi."
+        ],
+        ans: 2,
+        exp: "Kí hiệu `!important` ghi đè thứ tự ưu tiên thông thường, đặt mức ưu tiên cao nhất cho khai báo CSS đó."
+      },
+      {
+        id: "b14-mc-9", lesson: 14, orig: "Câu 9",
+        q: "Để thiết lập kiểu chữ nghiêng của văn bản, em sử dụng thuộc tính CSS nào sau đây?",
+        options: ["`font-size`", "`font-weight`", "`font-style`", "`font-family`"],
+        ans: 2,
+        exp: "Thuộc tính `font-style` điều khiển kiểu đứng bình thường (`normal`) hay in nghiêng (`italic`)."
+      },
+      {
+        id: "b14-mc-10", lesson: 14, orig: "Câu 10",
+        q: "Mẫu CSS thiết lập cho toàn bộ các phần tử `p` có cỡ chữ bằng 2 lần cỡ chữ của phần tử gốc HTML của tệp HTML là mẫu nào sau đây?",
+        options: [
+          "`p {font-size: 2em;}`",
+          "`p {font-size: 2rem;}`",
+          "`p {font-size: 2ex;}`",
+          "`p {font-size: 2cm;}`"
+        ],
+        ans: 1,
+        exp: "Đơn vị `rem` (*root em*) tính tỉ lệ so với cỡ chữ của phần tử gốc `<html>`, còn `em` tính theo cỡ chữ phần tử hiện thời/cha."
+      },
+      {
+        id: "b14-mc-11", lesson: 14, orig: "Câu 11",
+        q: "Mẫu CSS thiết lập chiều cao dòng văn bản bằng 1,5 lần chiều cao dòng hiện thời là mẫu nào sau đây?",
+        options: [
+          "`p {line-height: 1.5em;}`",
+          "`p {line-height: 1.5rem;}`",
+          "`p {line-height: 1.5;}`",
+          "`p {line-height: 1.5in;}`"
+        ],
+        ans: 0,
+        exp: "Theo đáp án đề cương & SGK Tin học 12, đáp án là A (`1.5em` – đơn vị `em` tính theo cỡ hiện thời). *(Mở rộng: trong CSS thực tế, `line-height: 1.5;` không đơn vị cũng hợp lệ và thường được ưu tiên khi kế thừa.)*"
+      },
+
+      // ==================== BÀI 15 (11 câu) ====================
+      {
+        id: "b15-mc-1", lesson: 15, orig: "Câu 1",
+        q: "Màu đen trong hệ màu RGB có giá trị nào dưới đây?",
+        options: [
+          "`rgb(0, 0, 0)`",
+          "`rgb(255, 255, 255)`",
+          "`rgb(128, 128, 128)`",
+          "`rgb(0, 255, 0)`"
+        ],
+        ans: 0,
+        exp: "Không có ánh sáng ở cả 3 kênh đỏ–lục–lam `rgb(0, 0, 0)` tạo ra màu đen."
+      },
+      {
+        id: "b15-mc-2", lesson: 15, orig: "Câu 2",
+        q: "Màu trắng trong hệ màu RGB có giá trị nào dưới đây?",
+        options: [
+          "`rgb(255, 255, 255)`",
+          "`rgb(128, 128, 128)`",
+          "`rgb(0, 0, 0)`",
+          "`rgb(255, 0, 0)`"
+        ],
+        ans: 0,
+        exp: "Tổng hợp cường độ tối đa cả 3 màu ánh sáng cơ bản `rgb(255, 255, 255)` tạo ra màu trắng."
+      },
+      {
+        id: "b15-mc-3", lesson: 15, orig: "Câu 3",
+        q: "Trong hệ màu HSL, giá trị của Hue được đo trong phạm vi nào sau đây?",
+        options: ["0 đến 360 độ.", "0 đến 100%.", "0 đến 255.", "0 đến 50%."],
+        ans: 0,
+        exp: "Hue (vòng tròn màu) đo bằng góc từ 0 đến 360 độ; còn Saturation và Lightness đo theo phần trăm từ 0% đến 100%."
+      },
+      {
+        id: "b15-mc-4", lesson: 15, orig: "Câu 4",
+        q: "Màu sắc trong CSS có thể được thiết lập bằng cách nào dưới đây?",
+        options: [
+          "Các giá trị RGB, HSL và tên màu có sẵn.",
+          "Chỉ có thể sử dụng hệ màu RGB.",
+          "Chỉ có thể sử dụng các tên màu cơ bản.",
+          "Chỉ có thể sử dụng hệ màu HSL."
+        ],
+        ans: 0,
+        exp: "CSS hỗ trợ nhiều cách biểu diễn màu: tên màu chuẩn (140 màu trong CSS3), mã RGB/HEX, mã HSL..."
+      },
+      {
+        id: "b15-mc-5", lesson: 15, orig: "Câu 5",
+        q: "Thuộc tính `background-color` trong CSS dùng để thay đổi gì?",
+        options: [
+          "Màu nền của phần tử.",
+          "Màu chữ của phần tử.",
+          "Màu viền của phần tử.",
+          "Màu nền của trang web."
+        ],
+        ans: 0,
+        exp: "`background-color` thiết lập màu nền cho phần tử được chọn."
+      },
+      {
+        id: "b15-mc-6", lesson: 15, orig: "Câu 7",
+        q: "Phát biểu nào sau đây **đúng**?",
+        options: [
+          "Các thuộc tính định dạng màu chữ, màu nền và màu khung viền của CSS đều có tính kế thừa.",
+          "Mỗi màu trong hệ màu RGB là một tổ hợp gồm 3 giá trị, trong đó mỗi giá trị này là số nguyên nằm trong khoảng từ 0 đến 256, tức là một số 8 bit.",
+          "Trong hệ màu HSL, màu sẽ biến mất chỉ còn xám khi độ bão hoà bằng 0%.",
+          "Trong hệ màu RGB có 255 màu thuộc màu xám."
+        ],
+        ans: 2,
+        exp: "C đúng. A sai vì `background-color` và `border` không kế thừa; B sai vì khoảng giá trị 8-bit là `0..255` (không phải 256); D sai vì có 256 mức xám từ `(0,0,0)` đến `(255,255,255)`."
+      },
+      {
+        id: "b15-mc-7", lesson: 15, orig: "Câu 15",
+        q: "Ý nghĩa của bộ chọn `E + F` là gì?",
+        options: [
+          "Quan hệ anh em liền kề. Áp dụng cho các phần tử F là phần tử liền kề ngay sau E, E và F phải có cùng phần tử cha.",
+          "Quan hệ anh em. Áp dụng cho các phần tử F là phần tử đứng sau, không cần liên tục với E, E và F phải có cùng phần tử cha.",
+          "Quan hệ cha con trực tiếp. Áp dụng cho các phần tử F với điều kiện F là phần tử con/cháu của E, tức là E phải ở phía trên F trong cây HTML.",
+          "Quan hệ con cháu. Áp dụng cho các phần tử F với điều kiện F là phần tử con của E."
+        ],
+        ans: 0,
+        exp: "Ghi nhớ nhanh 4 tổ hợp bộ chọn: `E F` (con/cháu), `E > F` (con trực tiếp), `E + F` (anh em liền kề ngay sau), `E ~ F` (anh em đứng sau cùng cha)."
+      },
+      {
+        id: "b15-mc-8", lesson: 15, orig: "Câu 8",
+        q: "Bộ chọn nào áp dụng cho các phần tử F với điều kiện F là phần tử con/cháu của E, tức là E phải ở phía trên F trong cây HTML?",
+        options: ["`E ~ F`", "`E + F`", "`E F`", "`E > F`"],
+        ans: 2,
+        exp: "Dấu cách `E F` biểu diễn quan hệ con cháu (descendant selector) ở mọi cấp bên trong `E`."
+      },
+      {
+        id: "b15-mc-9", lesson: 15, orig: "Câu 9",
+        q: "Thuộc tính `background-color` trong CSS thay đổi màu nền của phần tử. Tuy nhiên, nếu có nhiều lớp mẫu định dạng (CSS) áp dụng cho một phần tử, CSS nào sau đây sẽ được ưu tiên?",
+        options: [
+          "Mẫu định dạng cuối cùng trong tệp CSS.",
+          "Mẫu định dạng được áp dụng từ tệp CSS ngoài.",
+          "Mẫu định dạng đầu tiên trong tệp CSS.",
+          "Mẫu định dạng có `!important` được áp dụng."
+        ],
+        ans: 3,
+        exp: "Quy tắc có gắn `!important` luôn có độ ưu tiên cao nhất so với các quy tắc thông thường."
+      },
+      {
+        id: "b15-mc-10", lesson: 15, orig: "Câu 10",
+        q: "Để tạo một màu xám trong hệ màu RGB, bạn cần làm gì?",
+        options: [
+          "Sử dụng ba giá trị RGB giống nhau, ví dụ `rgb(128,128,128)`.",
+          "Sử dụng ba giá trị RGB bằng 0, ví dụ `rgb(0,0,0)`.",
+          "Chọn một màu với giá trị Hue là 180°.",
+          "Sử dụng giá trị Saturation bằng 100%."
+        ],
+        ans: 0,
+        exp: "Màu xám trong hệ RGB có 3 thành phần R = G = B (với giá trị nằm giữa 0 và 255), ví dụ `rgb(128, 128, 128)`."
+      },
+      {
+        id: "b15-mc-11", lesson: 15, orig: "Câu 11",
+        q: "Mẫu CSS định dạng phần tử `h1` có kiểu chữ đậm, màu chữ đỏ và màu nền hồng nhạt là:",
+        isCodeOptions: true,
+        options: [
+          "h1 {\n  font-style: italics;\n  color: rgb(255, 0, 0);\n  background-color: lightpink;\n}",
+          "h1 {\n  font-weight: bold;\n  color: rgb(255, 0, 0);\n  background-color: lightpink;\n}",
+          "h1 {\n  font-weight: bold;\n  color: rgb(0, 0, 255);\n  background-color: lightpink;\n}",
+          "h1 {\n  font-style: italics;\n  color: lightpink;\n  background-color: rgb(255, 0, 0);\n}"
+        ],
+        ans: 1,
+        exp: "Chữ đậm: `font-weight: bold;`, màu chữ đỏ: `color: rgb(255, 0, 0);` (C là xanh dương), màu nền hồng nhạt: `background-color: lightpink;`."
+      },
+
+      // ==================== BÀI 16 (13 câu) ====================
+      {
+        id: "b16-mc-1", lesson: 16, orig: "Câu 1",
+        q: "Các thẻ (hay phần tử HTML) được chia thành những loại nào sau đây?",
+        options: [
+          "Khối và ngoại tuyến.",
+          "Nội tuyến và ngoại tuyến.",
+          "Khối và nội tuyến.",
+          "Trong và ngoài."
+        ],
+        ans: 2,
+        exp: "Các phần tử HTML hiển thị được chia thành 2 loại: phần tử khối (*block-level*) và phần tử nội tuyến (*inline-level*)."
+      },
+      {
+        id: "b16-mc-2", lesson: 16, orig: "Câu 2",
+        q: "Phần tử HTML nào sau đây thuộc loại nội tuyến?",
+        options: ["`script`", "`table`", "`li`", "`article`"],
+        ans: 0,
+        exp: "Theo bảng phân loại SGK Tin học 12 Bài 16, `script` thuộc nhóm nội tuyến; còn `table`, `li`, `article` đều là phần tử khối."
+      },
+      {
+        id: "b16-mc-3", lesson: 16, orig: "Câu 3",
+        q: "Thuộc tính nào sau đây chỉ áp dụng cho phần tử dạng khối?",
+        options: ["`margin`", "`padding`", "`border-style`", "`width`"],
+        ans: 3,
+        exp: "Thuộc tính `width` và `height` chỉ áp dụng cho phần tử khối (không tác dụng lên phần tử nội tuyến thuần như `<span>`, `<a>`)."
+      },
+      {
+        id: "b16-mc-4", lesson: 16, orig: "Câu 4",
+        q: "Phần tử nội tuyến (inline level) có đặc điểm nào sau đây?",
+        options: [
+          "Luôn bắt đầu từ dòng mới.",
+          "Có thể nhúng bên trong một phần tử khác.",
+          "Chiếm toàn bộ chiều rộng của trình duyệt.",
+          "Không thể thay đổi định dạng bằng CSS."
+        ],
+        ans: 1,
+        exp: "Phần tử nội tuyến không tự xuống dòng, chỉ rộng bằng nội dung bên trong và thường nhúng bên trong phần tử khác."
+      },
+      {
+        id: "b16-mc-5", lesson: 16, orig: "Câu 5",
+        q: "Thuộc tính nào sau đây có thể thay đổi loại phần tử HTML?",
+        options: ["`color`", "`display`", "`font-size`", "`margin`"],
+        ans: 1,
+        exp: "Thuộc tính `display` (`block`, `inline`, `inline-block`, `none`...) cho phép thay đổi cách hiển thị/loại của phần tử HTML."
+      },
+      {
+        id: "b16-mc-6", lesson: 16, orig: "Câu 6",
+        q: "Trong CSS, thuộc tính nào sau đây được dùng để thiết lập khung cho phần tử?",
+        options: ["`background`", "`border`", "`color`", "`text-align`"],
+        ans: 1,
+        exp: "Thuộc tính `border` thiết lập khung viền (độ dày, kiểu nét, màu sắc) bao quanh phần tử."
+      },
+      {
+        id: "b16-mc-7", lesson: 16, orig: "Câu 7",
+        q: "Khi thiết lập bộ chọn lớp trong CSS, cú pháp nào sau đây là đúng?",
+        options: [
+          "`#classname { color: red; }`",
+          "`.classname { color: red; }`",
+          "`classname { color: red; }`",
+          "`*classname { color: red; }`"
+        ],
+        ans: 1,
+        exp: "Bộ chọn lớp (*class selector*) bắt đầu bằng dấu chấm `.` trước tên lớp."
+      },
+      {
+        id: "b16-mc-8", lesson: 16, orig: "Câu 8",
+        q: "Trong CSS, ký tự nào sau đây được sử dụng để xác định một lớp (class) trong bộ chọn?",
+        options: ["`#`", "`.`", "`:`", "`@`"],
+        ans: 1,
+        exp: "Dấu chấm `.` dùng cho `class`, còn dấu thăng `#` dùng cho `id`."
+      },
+      {
+        id: "b16-mc-9", lesson: 16, orig: "Câu 9",
+        q: "Thuộc tính `border-style` **không** nhận giá trị nào sau đây?",
+        options: ["`Groove`", "`Shadow`", "`Ridge`", "`Dashed`"],
+        ans: 1,
+        exp: "`groove`, `ridge`, `dashed` đều là kiểu viền hợp lệ của `border-style`; `Shadow` không tồn tại."
+      },
+      {
+        id: "b16-mc-10", lesson: 16, orig: "Câu 10",
+        q: "Điều gì sau đây xảy ra nếu một phần tử có `display: none;` trong CSS?",
+        options: [
+          "Phần tử bị ẩn nhưng vẫn chiếm không gian trên trang web.",
+          "Phần tử không hiển thị và không chiếm không gian.",
+          "Phần tử bị ẩn nhưng vẫn hiển thị khi di chuột vào.",
+          "Phần tử chỉ bị ẩn trên trình duyệt di động."
+        ],
+        ans: 1,
+        exp: "`display: none;` ẩn hoàn toàn phần tử và giải phóng không gian nó chiếm trên bố cục trang."
+      },
+      {
+        id: "b16-mc-11", lesson: 16, orig: "Câu 11",
+        q: "Trong bộ chọn ID, ký tự nào sau đây được sử dụng trước tên định danh?",
+        options: ["`.`", "`#`", "`@`", "`:`"],
+        ans: 1,
+        exp: "Bộ chọn ID sử dụng dấu `#` ngay trước tên định danh."
+      },
+      {
+        id: "b16-mc-12", lesson: 16, orig: "Câu 12",
+        q: "Cách thiết lập các mẫu định dạng với các phần tử có `id` tương ứng là:",
+        options: [
+          "`.idname {thuộc tính: giá trị;}`",
+          "`id[name] {thuộc tính: giá trị;}`",
+          "`#idname {thuộc tính: giá trị;}`",
+          "`idname {thuộc tính: giá trị;}`"
+        ],
+        ans: 2,
+        exp: "Cú pháp định dạng theo mã định danh `id` là `#idname {thuộc tính: giá trị;}`."
+      },
+      {
+        id: "b16-mc-13", lesson: 16, orig: "Câu 13",
+        q: "Cho mẫu CSS và kết quả ban đầu như hình trên. Em cần thêm thuộc tính nào vào đoạn mã CSS để nhận được kết quả hình dưới?",
+        visual: "padding-demo",
+        options: ["`margin: 20px;`", "`border-space: 20px;`", "`white-space: 20px;`", "`padding: 20px;`"],
+        ans: 3,
+        exp: "Khoảng trống giữa nội dung chữ và đường viền khung bên trong phần tử là **vùng đệm (`padding`)**. Còn `margin` là khoảng cách bên ngoài đường viền."
+      }
+    ];
+
+    // 18 Câu Đúng/Sai (Phần II — mỗi câu 4 ý a, b, c, d = 72 ý)
+    const TF_DATA = [
+      // BÀI 9 (2 câu)
+      {
+        id: "b9-tf-1", lesson: 9, orig: "Câu 1",
+        stem: "Để tạo danh sách không có thứ tự trong HTML, người dùng sử dụng cặp thẻ `<ul></ul>`. Ký tự đầu dòng của danh sách có thể được tùy chỉnh bằng thuộc tính `style`. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Thẻ `<ul>` được dùng để tạo danh sách không có thứ tự.", ans: true, exp: "Thẻ `<ul>` (*unordered list*) tạo danh sách không có thứ tự." },
+          { text: "Ký tự đầu dòng trong danh sách không có thứ tự có thể là hình tròn, hình vuông, hoặc dấu chấm.", ans: true, exp: "Ký tự đầu dòng có thể tùy chỉnh thành hình tròn (`circle`), hình vuông (`square`) hoặc dấu chấm tròn đặc (`disc`)." },
+          { text: "Thẻ `<ul>` yêu cầu phải có thuộc tính `style` để hiển thị danh sách.", ans: false, exp: "Thẻ `<ul>` không bắt buộc có thuộc tính `style`; mặc định trình duyệt tự hiển thị dấu chấm tròn." },
+          { text: "Ký tự đầu dòng của danh sách có thể thay đổi bằng cách thiết lập thuộc tính `list-style-type`.", ans: true, exp: "Thuộc tính `list-style-type` trong `style` cho phép tùy chỉnh ký tự đầu dòng." }
+        ]
+      },
+      {
+        id: "b9-tf-2", lesson: 9, orig: "Câu 2",
+        stem: "Danh sách mô tả dùng để liệt kê các mục kèm mô tả cho từng mục. HTML sử dụng các thẻ `<dl>`, `<dt>`, và `<dd>` để tạo danh sách mô tả này. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Thẻ `<dl>` được dùng để tạo danh sách mô tả.", ans: true, exp: "Thẻ `<dl>` (*description list*) tạo danh sách mô tả." },
+          { text: "Thẻ `<dt>` xác định mục trong danh sách mô tả.", ans: true, exp: "Thẻ `<dt>` (*description term*) xác định tên mục/thuật ngữ trong danh sách mô tả." },
+          { text: "Thẻ `<dl>` có thể được sử dụng trong danh sách có thứ tự.", ans: false, exp: "Theo đáp án đề cương: thẻ `<dl>` dành riêng cho danh sách mô tả, không phải thẻ của danh sách có thứ tự (`<ol>`)." },
+          { text: "Thẻ `<dd>` dùng để hiển thị mô tả chi tiết cho từng mục trong danh sách mô tả.", ans: true, exp: "Thẻ `<dd>` (*description details*) hiển thị nội dung mô tả chi tiết cho từng mục `<dt>`." }
+        ]
+      },
+
+      // BÀI 10 (1 câu)
+      {
+        id: "b10-tf-1", lesson: 10, orig: "Câu 1",
+        stem: "HTML là ngôn ngữ dùng để tạo ra siêu văn bản và siêu liên kết trên trang web. Để tạo một siêu liên kết, HTML sử dụng thẻ `<a>`, trong đó thuộc tính `href` chứa địa chỉ của tài liệu được liên kết. Từ một trang web, người dùng có thể liên kết đến tài liệu hoặc trang khác trên Internet hoặc trên cùng máy chủ. Điều này mang lại sự linh hoạt và tiện ích lớn trong việc tổ chức và truy cập thông tin trên web. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Thẻ `<a>` được dùng để tạo liên kết trong HTML.", ans: true, exp: "Thẻ `<a>` được sử dụng để tạo siêu liên kết trong HTML." },
+          { text: "Thuộc tính `href` của thẻ `<a>` chứa địa chỉ URL của tài liệu được liên kết.", ans: true, exp: "Thuộc tính `href` chứa địa chỉ URL của tài liệu đích." },
+          { text: "Liên kết chỉ có thể được tạo tới trang web ngoài, không thể tới tài liệu trong cùng trang web.", ans: false, exp: "Liên kết có thể trỏ tới trang web ngoài, trang khác trong cùng website, hoặc vị trí có `id` ngay trong cùng một trang web." },
+          { text: "Thẻ `<a>` có thể sử dụng cả đường dẫn tuyệt đối và đường dẫn tương đối trong thuộc tính `href`.", ans: true, exp: "Thuộc tính `href` chấp nhận cả đường dẫn tuyệt đối lẫn đường dẫn tương đối." }
+        ]
+      },
+
+      // BÀI 11 (3 câu)
+      {
+        id: "b11-tf-1", lesson: 11, orig: "Câu 1",
+        stem: "Chèn hình ảnh và video không chỉ giúp trang web của bạn đẹp mắt hơn mà còn giúp người dùng dễ dàng hiểu nội dung hơn. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Để chèn âm thanh và video vào trang web, ta chỉ sử dụng thẻ `<video>` và `<audio>`.", ans: true, exp: "Thẻ `<video>` và `<audio>` được sử dụng để chèn video và âm thanh vào trang web." },
+          { text: "Định dạng tệp video phổ biến nhất là mp4 và webm, trong đó mp4 được hỗ trợ bởi hầu hết các trình duyệt.", ans: true, exp: "Định dạng tệp video phổ biến nhất trên web là mp4 và webm, trong đó mp4 được hầu hết trình duyệt hỗ trợ." },
+          { text: "Các thuộc tính `width` và `height` chỉ áp dụng cho thẻ `<video>`.", ans: false, exp: "Thuộc tính `width` và `height` áp dụng cho cả thẻ `<img>`, `<iframe>`, `<video>`..., không chỉ riêng `<video>`." },
+          { text: "Thuộc tính `poster` sử dụng được cho thẻ `<video>` và `<audio>`.", ans: false, exp: "Thuộc tính `poster` (ảnh đại diện trước khi phát) chỉ dùng cho thẻ `<video>`, không hỗ trợ cho `<audio>`." }
+        ]
+      },
+      {
+        id: "b11-tf-2", lesson: 11, orig: "Câu 2",
+        stem: "Trong thiết kế web, khung nội tuyến (`<iframe>`) là công cụ phổ biến cho phép nhúng nội dung từ một nguồn khác vào trang hiện tại. Nó giúp tích hợp tài nguyên đa dạng, từ trang web khác đến nội dung HTML thuần túy. Tuy nhiên, việc sử dụng khung nội tuyến có thể ảnh hưởng đến tốc độ tải trang nếu không được tối ưu hóa. Hãy xác định đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Khung nội tuyến là một khung hình chứa tài nguyên web khác trong trang web hiện tại.", ans: true, exp: "Khung nội tuyến hiển thị tài nguyên web khác lồng bên trong trang hiện tại." },
+          { text: "Khung nội tuyến chỉ có thể chứa nội dung từ các trang web khác, không thể chứa nội dung HTML thuần túy.", ans: false, exp: "Khung nội tuyến có thể chứa nội dung HTML thuần túy (như qua tệp HTML cục bộ hoặc thuộc tính `srcdoc`), không nhất thiết từ website khác." },
+          { text: "Để tạo khung nội tuyến, ta sử dụng thẻ `<iframe>`.", ans: true, exp: "Thẻ `<iframe>` dùng để tạo khung nội tuyến." },
+          { text: "Sử dụng khung nội tuyến không ảnh hưởng đến tốc độ tải trang.", ans: false, exp: "Sử dụng khung nội tuyến có thể làm chậm tốc độ tải trang, nhất là khi tài nguyên nhúng nặng hoặc tải từ máy chủ ngoài." }
+        ]
+      },
+      {
+        id: "b11-tf-3", lesson: 11, orig: "Câu 3",
+        stem: "Để chèn ảnh vào trang web, HTML sử dụng thẻ `<img>` cùng với các thuộc tính giúp điều khiển hiển thị ảnh. Thẻ này hỗ trợ nhiều định dạng tệp ảnh, giúp trình duyệt có thể hiển thị đa dạng nội dung hình ảnh. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "HTML sử dụng thẻ `<img>` để chèn ảnh vào trang web.", ans: true, exp: "HTML dùng thẻ `<img>` để chèn hình ảnh." },
+          { text: "Thẻ `<img>` là thẻ đơn, không cần thẻ đóng.", ans: true, exp: "`<img>` là thẻ đơn (void element), không có thẻ đóng `</img>`." },
+          { text: "Định dạng TIFF có thể được sử dụng trực tiếp với thẻ `<img>`.", ans: false, exp: "Định dạng TIFF không được trình duyệt hỗ trợ hiển thị trực tiếp và cần chuyển đổi (như sang PNG/JPEG/WebP) trước khi dùng." },
+          { text: "Các thuộc tính `width` và `height` trong `<img>` giúp thiết lập kích thước ảnh hiển thị.", ans: true, exp: "`width` và `height` quy định chiều rộng và chiều cao hiển thị của ảnh." }
+        ]
+      },
+
+      // BÀI 12 (2 câu)
+      {
+        id: "b12-tf-1", lesson: 12, orig: "Câu 1",
+        stem: "Thẻ `<form>` là thành phần chính để tạo biểu mẫu trong HTML. Thẻ này có thể chứa các phần tử khác như `input`, `label`, `select` và `textarea`, mỗi phần tử có một vai trò riêng biệt trong biểu mẫu. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Thẻ `<form>` là thành phần chính để tạo biểu mẫu trong HTML.", ans: true, exp: "Thẻ `<form>` tạo và bao bọc biểu mẫu trong HTML." },
+          { text: "Các phần tử như `input` và `label` nằm trong thẻ `<form>`.", ans: true, exp: "Các điều khiển nhập liệu như `input`, `label`, `select`, `textarea` thường được đặt bên trong `<form>`." },
+          { text: "Thẻ `<form>` chỉ có thể chứa một phần tử `input`.", ans: false, exp: "Thẻ `<form>` có thể chứa rất nhiều phần tử `input` và các loại phần tử biểu mẫu khác." },
+          { text: "Biểu mẫu có thể chứa nhiều phần tử khác nhau để thu thập dữ liệu từ người dùng.", ans: true, exp: "Biểu mẫu kết hợp nhiều loại phần tử để thu thập các kiểu dữ liệu khác nhau từ người dùng." }
+        ]
+      },
+      {
+        id: "b12-tf-2", lesson: 12, orig: "Câu 2",
+        stem: "Phần tử `label` định nghĩa nhãn cho các trường nhập liệu trong biểu mẫu, giúp người dùng dễ dàng xác định nội dung cần nhập. Khi nhấp chuột vào nhãn, con trỏ tự động chuyển đến trường nhập liệu được gắn với nhãn đó. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Phần tử `label` định nghĩa nhãn cho các trường nhập liệu.", ans: true, exp: "Thẻ `<label>` định nghĩa nhãn mô tả cho trường nhập liệu." },
+          { text: "Nhấp vào nhãn sẽ di chuyển con trỏ đến trường nhập liệu tương ứng.", ans: true, exp: "Khi liên kết đúng qua `for`–`id` (hoặc bọc quanh `input`), bấm vào nhãn sẽ kích hoạt/đưa con trỏ vào trường nhập liệu đó." },
+          { text: "Phần tử `label` không cần liên kết với bất kỳ trường nhập liệu nào.", ans: false, exp: "`label` cần liên kết với một trường nhập liệu tương ứng (qua thuộc tính `for` trùng với `id` của phần tử nhập)." },
+          { text: "`label` giúp người dùng hiểu rõ nội dung cần nhập trong trường dữ liệu.", ans: true, exp: "Nhãn giúp người dùng nhận biết rõ thông tin cần điền vào ô dữ liệu." }
+        ]
+      },
+
+      // BÀI 13 (3 câu)
+      {
+        id: "b13-tf-1", lesson: 13, orig: "Câu 1",
+        stem: "Có ba cách thiết lập CSS trong HTML là: CSS trong (internal CSS), CSS ngoài (external CSS), và CSS nội tuyến (inline CSS). Mỗi cách thiết lập có phạm vi áp dụng và ưu, nhược điểm khác nhau. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "CSS trong là CSS được viết trong thẻ `<style>` và đặt trong phần tử `<head>` của HTML.", ans: true, exp: "CSS trong được đặt trong cặp thẻ `<style>` nằm ở phần `<head>` của trang HTML." },
+          { text: "CSS ngoài là CSS được viết trong tệp CSS riêng và kết nối với HTML.", ans: true, exp: "CSS ngoài viết trong tệp `.css` độc lập và liên kết vào HTML qua thẻ `<link>` (hoặc `@import`)." },
+          { text: "CSS nội tuyến là CSS được viết trong phần tử `<head>` của HTML.", ans: false, exp: "CSS nội tuyến được viết trực tiếp bên trong thuộc tính `style` của từng thẻ HTML cụ thể." },
+          { text: "Các cách thiết lập CSS có thể dùng cho các mục đích khác nhau trong HTML.", ans: true, exp: "Mỗi cách có phạm vi áp dụng riêng (toàn site, một trang, hay một thẻ cụ thể) tùy mục đích thiết kế." }
+        ]
+      },
+      {
+        id: "b13-tf-2", lesson: 13, orig: "Câu 2",
+        stem: "Khi sử dụng CSS trong, tất cả các mẫu định dạng được đặt trong thẻ `<style>` ở phần `<head>` của tệp HTML. Các mẫu định dạng này chỉ áp dụng cho trang HTML hiện tại. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "CSS trong được đặt trong thẻ `<style>` ở phần `<head>`.", ans: true, exp: "CSS trong viết trong thẻ `<style>` ở phần `<head>`." },
+          { text: "CSS trong áp dụng cho toàn bộ website.", ans: false, exp: "CSS trong chỉ có tác dụng cho đúng tệp HTML chứa nó, không áp dụng cho toàn bộ website." },
+          { text: "CSS trong chỉ áp dụng cho trang HTML hiện tại.", ans: true, exp: "Phạm vi của CSS trong giới hạn trong trang HTML hiện tại." },
+          { text: "Thẻ `<style>` chứa các mẫu định dạng CSS khi dùng CSS trong.", ans: true, exp: "Các mẫu quy tắc CSS trong đều nằm bên trong thẻ `<style>`." }
+        ]
+      },
+      {
+        id: "b13-tf-3", lesson: 13, orig: "Câu 3",
+        stem: "CSS ngoài cho phép viết mẫu định dạng CSS trong một tệp riêng, sau đó kết nối với nhiều trang HTML. Điều này giúp định dạng thống nhất trên nhiều trang web và dễ dàng cập nhật khi cần thay đổi. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "CSS ngoài được viết trong một tệp riêng biệt với HTML.", ans: true, exp: "CSS ngoài được lưu thành tệp `.css` riêng biệt." },
+          { text: "CSS ngoài giúp định dạng thống nhất trên nhiều trang web.", ans: true, exp: "Nhiều trang HTML cùng liên kết một tệp CSS ngoài sẽ có giao diện đồng bộ." },
+          { text: "CSS ngoài không thể áp dụng cho nhiều trang HTML khác nhau.", ans: false, exp: "Ưu điểm lớn nhất của CSS ngoài là áp dụng đồng loạt cho nhiều trang HTML khác nhau." },
+          { text: "Việc thay đổi định dạng chỉ cần thực hiện một lần trong tệp CSS ngoài.", ans: true, exp: "Chỉ cần chỉnh sửa trong tệp CSS ngoài, mọi trang HTML liên kết tới tệp đó sẽ tự động cập nhật." }
+        ]
+      },
+
+      // BÀI 14 (2 câu)
+      {
+        id: "b14-tf-1", lesson: 14, orig: "Câu 1",
+        stem: "CSS (Cascading Style Sheets) là ngôn ngữ định kiểu được sử dụng để thiết kế và trình bày giao diện trang web. CSS cung cấp nhiều thuộc tính giúp định dạng văn bản như phông chữ, cỡ chữ, kiểu chữ, màu sắc, khoảng cách dòng, căn lề và trang trí văn bản. Hãy xác định tính đúng hoặc sai của các nhận định sau:",
+        items: [
+          { text: "Thuộc tính `font-family`, `font-size`, `font-style` và `font-weight` lần lượt được sử dụng để thiết lập phông chữ, cỡ chữ, kiểu chữ và độ đậm của văn bản.", ans: true, exp: "Đúng thứ tự: `font-family` (phông chữ), `font-size` (cỡ chữ), `font-style` (kiểu chữ), `font-weight` (độ đậm)." },
+          { text: "Thuộc tính `color` chỉ cho phép sử dụng các màu sắc cơ bản như đen, đỏ, xanh lá cây, không hỗ trợ mã màu HEX và RGB.", ans: false, exp: "Thuộc tính `color` hỗ trợ đầy đủ tên màu chuẩn, mã HEX (`#rrggbb`), `rgb()`, `hsl()`..." },
+          { text: "Thuộc tính `line-height` dùng để điều chỉnh khoảng cách giữa các dòng văn bản, còn `text-align` dùng để căn lề trái, phải, giữa hoặc căn đều hai bên.", ans: true, exp: "`line-height` thiết lập chiều cao dòng (khoảng cách dòng), `text-align` căn lề `left`, `right`, `center`, `justify`." },
+          { text: "Thuộc tính `text-decoration` dùng để tạo đường gạch chân, gạch ngang hoặc gạch phía trên văn bản; `text-indent` dùng để thụt lề dòng đầu tiên của đoạn văn.", ans: true, exp: "`text-decoration` tạo gạch chân/ngang/trên và `text-indent` thụt lề đầu dòng." }
+        ]
+      },
+      {
+        id: "b14-tf-2", lesson: 14, orig: "Câu 2",
+        stem: "Trong quá trình thiết kế trang web, CSS không chỉ giúp định dạng văn bản mà còn hỗ trợ quản lí và trình bày giao diện một cách linh hoạt, thống nhất. CSS có các đặc điểm như tính kế thừa, khả năng áp dụng định dạng cho nhiều phần tử và cơ chế xác định mức độ ưu tiên của thuộc tính. Hãy xác định tính đúng hoặc sai của các nhận định sau:",
+        items: [
+          { text: "CSS chỉ có tác dụng định dạng văn bản, không thể điều chỉnh kích thước, bố cục hoặc tạo hiệu ứng cho các thành phần khác trên trang web.", ans: false, exp: "CSS điều khiển toàn diện cả kích thước, khung viền, bố cục (Flexbox/Grid), màu nền, hiệu ứng chuyển động..." },
+          { text: "Tính kế thừa trong CSS cho phép các phần tử con nhận một số thuộc tính định dạng từ phần tử cha, trừ khi có quy định riêng.", ans: true, exp: "Nhiều thuộc tính văn bản (như `color`, `font-family`, `font-size`) được phần tử con kế thừa từ cha nếu không có quy định ghi đè." },
+          { text: "Có thể sử dụng `class` hoặc `selector` để áp dụng cùng một mẫu định dạng CSS cho nhiều phần tử khác nhau mà không cần lặp lại các thuộc tính.", ans: true, exp: "Dùng bộ chọn lớp (`.class`) hoặc gộp bộ chọn giúp tái sử dụng mẫu định dạng cho nhiều phần tử." },
+          { text: "Kí hiệu `!important` được sử dụng để tăng mức độ ưu tiên của một khai báo CSS; CSS cũng có thể tạo hiệu ứng chuyển động và bóng đổ cho văn bản.", ans: true, exp: "`!important` đặt ưu tiên cao nhất; CSS còn hỗ trợ `text-shadow`, `transition`, `animation`..." }
+        ]
+      },
+
+      // BÀI 15 (3 câu)
+      {
+        id: "b15-tf-1", lesson: 15, orig: "Câu 1",
+        stem: "RGB là một trong những hệ màu phổ biến được sử dụng trong thiết kế web và đồ họa kỹ thuật số. Hệ màu này dựa trên nguyên lý tổng hợp ánh sáng để tạo ra các màu sắc khác nhau từ ba màu cơ bản là đỏ (Red), xanh lá cây (Green) và xanh dương (Blue). RGB có thể biểu diễn màu bằng nhiều cách khác nhau, bao gồm các giá trị số nguyên hoặc hệ thập lục phân. Hãy đánh giá tính đúng/sai của các phát biểu sau đây liên quan đến hệ màu RGB:",
+        items: [
+          { text: "RGB dựa trên nguyên lý tổng hợp ánh sáng từ ba màu đỏ, xanh lá cây và xanh dương.", ans: true, exp: "RGB tổng hợp màu cộng từ 3 màu ánh sáng cơ bản Red–Green–Blue." },
+          { text: "Giá trị mỗi màu trong RGB dao động từ 0 đến 255.", ans: true, exp: "Mỗi kênh màu RGB là số nguyên 8-bit nằm trong đoạn từ 0 đến 255." },
+          { text: "RGB không thể biểu diễn màu trắng.", ans: false, exp: "RGB biểu diễn màu trắng bằng `rgb(255, 255, 255)` (hoặc `#ffffff`)." },
+          { text: "Cách biểu diễn màu `#rrggbb` trong RGB sử dụng hệ đếm thập phân.", ans: false, exp: "Cách biểu diễn `#rrggbb` sử dụng hệ đếm thập lục phân (hệ cơ số 16: 0–9 và A–F), không phải thập phân." }
+        ]
+      },
+      {
+        id: "b15-tf-2", lesson: 15, orig: "Câu 2",
+        stem: "Hệ màu HSL là một hệ thống biểu diễn màu sắc đặc biệt, được sử dụng nhiều trong thiết kế đồ họa và chỉnh sửa hình ảnh. Không giống như RGB, HSL tập trung vào cách con người cảm nhận màu sắc và sử dụng ba thông số để mô tả: Hue (màu sắc), Saturation (độ bão hòa), và Lightness (độ sáng). Đây là công cụ quan trọng để tạo ra các hiệu ứng màu sắc tự nhiên và linh hoạt. Dựa vào hiểu biết của bạn, hãy đánh giá các phát biểu sau đây:",
+        items: [
+          { text: "HSL sử dụng 3 thông số: Hue, Saturation, Lightness để biểu diễn màu.", ans: true, exp: "HSL viết tắt của Hue (sắc độ), Saturation (độ bão hòa) và Lightness (độ sáng)." },
+          { text: "Hue trong HSL là vòng tròn màu có giá trị từ 0 đến 360 độ.", ans: true, exp: "Hue biểu diễn góc trên vòng tròn màu từ 0 đến 360 độ." },
+          { text: "Lightness bằng 100% sẽ tạo ra màu đen.", ans: false, exp: "Lightness = 100% tạo ra màu trắng (còn 0% mới tạo ra màu đen)." },
+          { text: "Saturation bằng 0% sẽ tạo ra màu xám.", ans: true, exp: "Khi độ bão hòa Saturation = 0%, sắc màu biến mất chỉ còn mức xám." }
+        ]
+      },
+      {
+        id: "b15-tf-3", lesson: 15, orig: "Câu 3",
+        stem: "CSS (Cascading Style Sheets) là công cụ quan trọng để thiết kế và định dạng giao diện web. Trong CSS, việc quản lý màu sắc là một phần không thể thiếu để làm cho trang web trở nên hấp dẫn và dễ nhìn. Các thuộc tính như `color`, `background-color` hay `border` được sử dụng để định dạng màu chữ, màu nền, hoặc khung viền. Ngoài ra, CSS hỗ trợ nhiều cách thiết lập màu sắc khác nhau như RGB, HSL hoặc các tên màu sẵn có. Hãy đánh giá tính đúng/sai của các phát biểu sau:",
+        items: [
+          { text: "Thuộc tính `color` được dùng để định dạng màu chữ.", ans: true, exp: "Thuộc tính `color` quy định màu chữ của phần tử." },
+          {
+            text: "Thuộc tính `background-color` không có tính kế thừa trong CSS.",
+            ans: true,
+            pdfErrata: "Đề cương gốc ghi nhầm đáp án là **Sai** (“có tính kế thừa”). Thực tế theo chuẩn CSS & SGK Tin học 12 (và ngay chính Câu 7A Bài 15 trong đề cương), `background-color` **KHÔNG có tính kế thừa** (mặc định là `transparent` nên nhìn xuyên qua thấy nền của phần tử cha) → phát biểu này là **Đúng**.",
+            exp: "Trong CSS, `color` có tính kế thừa, còn `background-color` và `border` KHÔNG có tính kế thừa."
+          },
+          { text: "CSS3 thiết lập sẵn 140 tên màu.", ans: true, exp: "Chuẩn màu CSS3 định nghĩa sẵn 140 tên màu chuẩn." },
+          { text: "Các mẫu định dạng có kí hiệu `!important` luôn có mức ưu tiên cao nhất.", ans: true, exp: "Kí hiệu `!important` có mức ưu tiên cao nhất trong CSS." }
+        ]
+      },
+
+      // BÀI 16 (2 câu)
+      {
+        id: "b16-tf-1", lesson: 16, orig: "Câu 1",
+        stem: "Các thẻ (hay phần tử) HTML được chia làm hai loại, khối (block level) và nội tuyến (inline level). Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Các phần tử khối là các phần tử nhúng bên trong một phần tử khác.", ans: false, exp: "Phần tử khối luôn bắt đầu trên dòng mới và có thể chứa phần tử khác; mô tả 'nhúng bên trong một phần tử khác' là đặc điểm của phần tử nội tuyến." },
+          { text: "Một số phần tử nội tuyến là `h1 – h6`, `p`, `div`, `b`, `a`, `label`, `input`, `table`,...", ans: false, exp: "`<h1>`–`<h6>`, `<p>`, `<div>`, `<table>` là các phần tử khối, không phải nội tuyến." },
+          { text: "Chiều rộng của phần tử nội tuyến không phụ thuộc vào độ rộng của phần văn bản của phần tử này mà chỉ phụ thuộc vào chiều rộng của cửa sổ trình duyệt.", ans: false, exp: "Ngược lại: chiều rộng phần tử nội tuyến chỉ vừa bằng nội dung văn bản bên trong, còn phần tử khối mới mặc định chiếm toàn bộ chiều rộng khung chứa/trình duyệt." },
+          { text: "Có thể thay đổi loại phần tử HTML bằng thuộc tính `display`.", ans: true, exp: "Thuộc tính `display` chuyển đổi giữa `block`, `inline`, `inline-block`, `none`..." }
+        ]
+      },
+      {
+        id: "b16-tf-2", lesson: 16, orig: "Câu 2",
+        stem: "Có thể thiết lập các mẫu định dạng với bộ chọn là class, ID hoặc thuộc tính. Hãy xác định tính đúng hay sai cho các nhận định sau:",
+        items: [
+          { text: "Cấu trúc chung của định dạng CSS liên quan đến lớp là `.class {thuộc tính: giá trị;}`.", ans: true, exp: "Bộ chọn lớp bắt đầu bằng dấu chấm `.` theo cú pháp `.class {thuộc tính: giá trị;}`." },
+          { text: "Tên của `id` và `class` không phân biệt chữ in hoa, in thường.", ans: false, exp: "Tên của `id` và `class` CÓ phân biệt chữ in hoa và chữ in thường (ví dụ `.Header` khác `.header`)." },
+          { text: "Mỗi mã định danh (`id`) chỉ được gắn duy nhất cho một phần tử HTML.", ans: true, exp: "Mỗi giá trị `id` phải là duy nhất trong toàn bộ tài liệu HTML." },
+          { text: "Mẫu định dạng áp dụng cho các phần tử `p` là phần tử con của một phần tử `div` có mã định danh `#price` là `div#price ~ p`.", ans: false, exp: "`div#price ~ p` chọn các phần tử `p` cùng cấp đứng sau `div#price` (anh em). Muốn chọn con trực tiếp phải viết `div#price > p` (hoặc con/cháu là `div#price p`)." }
+        ]
+      }
+    ];
+
+    // Standalone theme + offline Tailwind detection (cross-device support)
+    const THEME_STORAGE_KEY = "tin12_hk1_theme_v1";
+    let isStandaloneEnv = false;
+    let standaloneTheme = "light";
+
+    function initEnvironment() {
+      const hostBg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+      if (!hostBg) {
+        isStandaloneEnv = true;
+        let savedTheme = null;
+        try { savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
+        if (savedTheme === "light" || savedTheme === "dark") {
+          standaloneTheme = savedTheme;
+        } else {
+          standaloneTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        }
+        document.body.setAttribute("data-standalone-theme", standaloneTheme);
+
+        if (window.matchMedia) {
+          const mq = window.matchMedia("(prefers-color-scheme: dark)");
+          const onMqChange = (e) => {
+            let userOverride = null;
+            try { userOverride = window.localStorage.getItem(THEME_STORAGE_KEY); } catch (err) {}
+            if (!userOverride) {
+              standaloneTheme = e.matches ? "dark" : "light";
+              document.body.setAttribute("data-standalone-theme", standaloneTheme);
+              render();
+            }
+          };
+          if (mq.addEventListener) mq.addEventListener("change", onMqChange);
+          else if (mq.addListener) mq.addListener(onMqChange);
+        }
+      }
+
+      const verifyTailwind = () => {
+        const probe = document.getElementById("tw-probe");
+        const twMissing = typeof window.tailwind === "undefined" || (probe && getComputedStyle(probe).display !== "none");
+        document.body.classList.toggle("no-tailwind", !!twMissing);
+      };
+      if (typeof window.tailwind === "undefined") {
+        document.body.classList.add("no-tailwind");
+        if (isStandaloneEnv) {
+          const fallbackTw = document.createElement("script");
+          fallbackTw.src = "https://cdn.tailwindcss.com";
+          fallbackTw.onload = () => setTimeout(verifyTailwind, 150);
+          document.head.appendChild(fallbackTw);
+        }
+      }
+      const twScript = document.getElementById("tw-cdn");
+      if (twScript) {
+        twScript.addEventListener("error", () => document.body.classList.add("no-tailwind"));
+      }
+      window.addEventListener("load", () => setTimeout(verifyTailwind, 150));
+      setTimeout(verifyTailwind, 500);
+    }
+
+    function toggleStandaloneTheme() {
+      if (!isStandaloneEnv) return;
+      standaloneTheme = standaloneTheme === "dark" ? "light" : "dark";
+      document.body.setAttribute("data-standalone-theme", standaloneTheme);
+      try { window.localStorage.setItem(THEME_STORAGE_KEY, standaloneTheme); } catch (e) {}
+      render();
+    }
+
+    // Safe storage wrapper
+    const STORAGE_KEY = "tin12_hk1_review_v1";
+    function loadSaved() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function persistSaved(data) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    // Build unified question list
+    const ALL_QUESTIONS = [
+      ...MCQ_DATA.map((q) => ({ ...q, kind: "mcq" })),
+      ...TF_DATA.map((q) => ({ ...q, kind: "tf" }))
+    ];
+    const QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
+
+    // App State
+    const saved = loadSaved() || {};
+    const state = {
+      mode: "practice",          // "practice" | "exam" | "stats"
+      filterKind: "all",         // "all" | "mcq" | "tf" | "wrong" | "bookmark"
+      filterLesson: "all",       // "all" | 8..16
+      search: "",
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showFiltersMobile: false,
+      showNavGrid: false,
+      showNavSheetMobile: false,
+      showErrataModal: false,
+      confirmDialog: null,       // { title, message, confirmLabel, danger, onConfirm }
+
+      // Practice progress (persisted)
+      answers: saved.answers || {},       // { [qid]: number (for mcq) | [bool|null, ...] (for tf) }
+      checked: saved.checked || {},       // { [qid]: true }
+      bookmarks: saved.bookmarks || {},   // { [qid]: true }
+      streak: saved.streak || 0,
+      bestStreak: saved.bestStreak || 0,
+
+      // Practice active deck
+      deckIds: ALL_QUESTIONS.map((q) => q.id),
+      optionOrders: {},          // { [qid]: [0,1,2,3] }
+      currentIdx: 0,
+
+      // Exam mode state
+      exam: null,                // { started, submitted, qIds, optionOrders, answers, idx, timeLeft, timerId, config }
+      examConfig: { mcqCount: 24, tfCount: 4, minutes: 45, lesson: "all" }
+    };
+
+    function saveState() {
+      persistSaved({
+        answers: state.answers,
+        checked: state.checked,
+        bookmarks: state.bookmarks,
+        streak: state.streak,
+        bestStreak: state.bestStreak
+      });
+    }
+
+    // Escaping & Rich Text rendering
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderRichText(raw) {
+      let s = escapeHtml(raw);
+      const codeSpans = [];
+      s = s.replace(/`([^`]+)`/g, (_, inner) => {
+        const token = `@@CODE_${codeSpans.length}@@`;
+        codeSpans.push(`<code class="code-inline">${inner}</code>`);
+        return token;
+      });
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold">$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      s = s.replace(/\[\[sub:([^\]]+)\]\]/g, '<sub>$1</sub>');
+      s = s.replace(/\[\[u:([^\]]+)\]\]/g, '<span class="underline decoration-2 underline-offset-2">$1</span>');
+      codeSpans.forEach((html, i) => {
+        s = s.replace(`@@CODE_${i}@@`, html);
+      });
+      return s;
+    }
+
+    function renderVisual(visualKey) {
+      if (visualKey === "password-box") {
+        return `
+          <div class="my-3 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">Hình minh hoạ:</span>
+            <div class="inline-flex items-center px-3 py-2 rounded border-2 border-[var(--primary)] bg-[var(--background)] w-full max-w-[224px] select-none font-mono text-base tracking-widest">
+              <span>••••••</span><span class="inline-block w-0.5 h-4 bg-[var(--foreground)] ml-0.5 animate-pulse"></span>
+            </div>
+          </div>
+        `;
+      }
+      if (visualKey === "radio-group") {
+        return `
+          <div class="my-3 p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-sm select-none">
+            <div class="text-xs text-[var(--muted-foreground)] font-medium mb-1">Hình minh hoạ giao diện:</div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-2 border-[var(--primary)] flex items-center justify-center shrink-0"><span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span></span>
+              <span>HTML</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-2 border-[var(--muted-foreground)] shrink-0"></span>
+              <span>CSS</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-2 border-[var(--muted-foreground)] shrink-0"></span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        `;
+      }
+      if (visualKey === "padding-demo") {
+        return `
+          <div class="my-3 p-3 sm:p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+              <div class="min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)] font-medium mb-1.5">Đoạn mã CSS ban đầu:</div>
+                <pre class="code-block">h1 {
+  border: 3px groove red;
+  width: 400px;
+  height: 100px;
+}</pre>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)] font-medium mb-1.5">Kết quả ban đầu:</div>
+                <div class="bg-[var(--background)] p-0 overflow-hidden" style="border: 3px groove #dc2626; max-width: 100%; height: 78px;">
+                  <div class="font-bold text-base sm:text-lg leading-tight">Giới thiệu về HTML</div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)] font-medium mb-1.5">Kết quả cần đạt được:</div>
+              <div class="bg-[var(--background)] overflow-hidden" style="border: 3px groove #dc2626; max-width: 340px; width: 100%; height: 88px; padding: 20px;">
+                <div class="font-bold text-base sm:text-lg leading-tight">Giới thiệu về HTML</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    // Scoring helpers
+    function getTfScore(correctCount) {
+      if (correctCount === 4) return 1.0;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 1) return 0.1;
+      return 0;
+    }
+
+    function isQuestionCorrect(q, ansObj) {
+      if (ansObj === undefined || ansObj === null) return null;
+      if (q.kind === "mcq") {
+        return ansObj === q.ans;
+      } else {
+        if (!Array.isArray(ansObj)) return null;
+        return q.items.every((it, idx) => ansObj[idx] === it.ans);
+      }
+    }
+
+    function countTfCorrect(q, ansArr) {
+      if (!Array.isArray(ansArr)) return 0;
+      return q.items.reduce((acc, it, idx) => acc + (ansArr[idx] === it.ans ? 1 : 0), 0);
+    }
+
+    function isQuestionWrongInPractice(q) {
+      if (!state.checked[q.id]) return false;
+      return isQuestionCorrect(q, state.answers[q.id]) === false;
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getOptionOrder(qid, mapObj, shouldShuffle) {
+      if (!shouldShuffle) return [0, 1, 2, 3];
+      if (!mapObj[qid]) {
+        mapObj[qid] = shuffleArr([0, 1, 2, 3]);
+      }
+      return mapObj[qid];
+    }
+
+    function rebuildDeck(resetIdx = true) {
+      const term = state.search.trim().toLowerCase();
+      let list = ALL_QUESTIONS.filter((q) => {
+        if (state.filterLesson !== "all" && q.lesson !== state.filterLesson) return false;
+        if (state.filterKind === "mcq" && q.kind !== "mcq") return false;
+        if (state.filterKind === "tf" && q.kind !== "tf") return false;
+        if (state.filterKind === "wrong" && !isQuestionWrongInPractice(q)) return false;
+        if (state.filterKind === "bookmark" && !state.bookmarks[q.id]) return false;
+        if (term) {
+          const hay = q.kind === "mcq"
+            ? (q.q + " " + q.options.join(" ") + " " + q.exp).toLowerCase()
+            : (q.stem + " " + q.items.map((x) => x.text + " " + x.exp).join(" ")).toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+      if (state.shuffleQuestions) {
+        list = shuffleArr(list);
+      }
+      state.deckIds = list.map((q) => q.id);
+      if (resetIdx || state.currentIdx >= state.deckIds.length) {
+        state.currentIdx = 0;
+      }
+    }
+
+    // Practice interactions
+    function selectMcqPractice(qid, origOptIdx) {
+      if (state.checked[qid]) return;
+      state.answers[qid] = origOptIdx;
+      state.checked[qid] = true;
+      const q = QUESTION_MAP[qid];
+      if (origOptIdx === q.ans) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      render();
+    }
+
+    function toggleTfPractice(qid, itemIdx, val) {
+      if (state.checked[qid]) return;
+      const cur = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : [null, null, null, null];
+      cur[itemIdx] = val;
+      state.answers[qid] = cur;
+      saveState();
+      render();
+    }
+
+    function checkTfPractice(qid) {
+      const q = QUESTION_MAP[qid];
+      const cur = state.answers[qid];
+      if (!Array.isArray(cur) || cur.some((v) => v === null || v === undefined)) return;
+      state.checked[qid] = true;
+      const allRight = isQuestionCorrect(q, cur);
+      if (allRight) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      render();
+    }
+
+    function retryQuestion(qid) {
+      delete state.answers[qid];
+      delete state.checked[qid];
+      if (state.shuffleOptions) {
+        state.optionOrders[qid] = shuffleArr([0, 1, 2, 3]);
+      }
+      saveState();
+      render();
+    }
+
+    function toggleBookmark(qid) {
+      if (state.bookmarks[qid]) delete state.bookmarks[qid];
+      else state.bookmarks[qid] = true;
+      saveState();
+      if (state.filterKind === "bookmark") rebuildDeck(false);
+      render();
+    }
+
+    function openConfirm(title, message, confirmLabel, onConfirm) {
+      state.confirmDialog = { title, message, confirmLabel, onConfirm };
+      render();
+    }
+
+    function resetAllProgress() {
+      openConfirm(
+        "Đặt lại tiến độ ôn luyện?",
+        "Toàn bộ kết quả các câu đã làm và chuỗi đúng hiện tại sẽ bị xoá (các câu đánh dấu ★ vẫn giữ nguyên).",
+        "Đặt lại",
+        () => {
+          state.answers = {};
+          state.checked = {};
+          state.streak = 0;
+          saveState();
+          rebuildDeck(true);
+          render();
+        }
+      );
+    }
+
+    // Exam interactions
+    function startExam() {
+      if (state.exam && state.exam.timerId) clearInterval(state.exam.timerId);
+      const { mcqCount, tfCount, minutes, lesson } = state.examConfig;
+      let mcqPool = MCQ_DATA.filter((q) => lesson === "all" || q.lesson === lesson);
+      let tfPool = TF_DATA.filter((q) => lesson === "all" || q.lesson === lesson);
+
+      const pickedMcq = shuffleArr(mcqPool).slice(0, Math.min(mcqCount, mcqPool.length));
+      const pickedTf = shuffleArr(tfPool).slice(0, Math.min(tfCount, tfPool.length));
+      const qIds = [...pickedMcq.map((q) => q.id), ...pickedTf.map((q) => q.id)];
+
+      if (qIds.length === 0) {
+        openConfirm("Chưa chọn câu hỏi", "Hãy chọn ít nhất 1 câu Trắc nghiệm hoặc 1 câu Đúng/Sai để bắt đầu thi thử.", "Đã hiểu", () => {});
+        return;
+      }
+
+      const optionOrders = {};
+      pickedMcq.forEach((q) => {
+        optionOrders[q.id] = shuffleArr([0, 1, 2, 3]);
+      });
+
+      state.exam = {
+        started: true,
+        submitted: false,
+        qIds,
+        mcqCount: pickedMcq.length,
+        tfCount: pickedTf.length,
+        optionOrders,
+        answers: {},
+        idx: 0,
+        timeLeft: minutes * 60,
+        totalSeconds: minutes * 60,
+        timerId: null
+      };
+
+      state.exam.timerId = setInterval(() => {
+        if (!state.exam || state.exam.submitted) {
+          clearInterval(state.exam?.timerId);
+          return;
+        }
+        state.exam.timeLeft -= 1;
+        const timerEl = document.getElementById("exam-timer");
+        if (timerEl) timerEl.textContent = formatTime(state.exam.timeLeft);
+        if (state.exam.timeLeft <= 0) {
+          submitExam(true);
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function selectMcqExam(qid, origOptIdx) {
+      if (!state.exam || state.exam.submitted) return;
+      state.exam.answers[qid] = origOptIdx;
+      render();
+    }
+
+    function toggleTfExam(qid, itemIdx, val) {
+      if (!state.exam || state.exam.submitted) return;
+      const cur = Array.isArray(state.exam.answers[qid]) ? [...state.exam.answers[qid]] : [null, null, null, null];
+      cur[itemIdx] = val;
+      state.exam.answers[qid] = cur;
+      render();
+    }
+
+    function finalizeExamSubmission() {
+      if (!state.exam || state.exam.submitted) return;
+      clearInterval(state.exam.timerId);
+      state.exam.submitted = true;
+      state.exam.qIds.forEach((qid) => {
+        const q = QUESTION_MAP[qid];
+        const a = state.exam.answers[qid];
+        if (a !== undefined) {
+          if (q.kind === "mcq" || (Array.isArray(a) && a.every((v) => v !== null && v !== undefined))) {
+            state.answers[qid] = a;
+            state.checked[qid] = true;
+          }
+        }
+      });
+      saveState();
+      render();
+    }
+
+    function submitExam(auto = false) {
+      if (!state.exam || state.exam.submitted) return;
+      if (auto) {
+        finalizeExamSubmission();
+        return;
+      }
+      const unanswered = state.exam.qIds.filter((qid) => {
+        const q = QUESTION_MAP[qid];
+        const a = state.exam.answers[qid];
+        if (q.kind === "mcq") return a === undefined;
+        return !Array.isArray(a) || a.some((v) => v === null || v === undefined);
+      }).length;
+      const msg = unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa trả lời đầy đủ. Vẫn muốn nộp bài và chấm điểm ngay?`
+        : "Bạn đã hoàn thành tất cả các câu. Xác nhận nộp bài và chấm điểm?";
+      openConfirm("Nộp bài thi thử?", msg, "Nộp bài", finalizeExamSubmission);
+    }
+
+    function exitExam() {
+      const doExit = () => {
+        if (state.exam && state.exam.timerId) clearInterval(state.exam.timerId);
+        state.exam = null;
+        render();
+      };
+      if (state.exam && !state.exam.submitted) {
+        openConfirm("Thoát bài thi thử?", "Bài làm hiện tại chưa được nộp. Bạn có chắc muốn thoát ra màn hình thiết lập?", "Thoát bài thi", doExit);
+        return;
+      }
+      doExit();
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function calcStats() {
+      let done = 0, correct = 0, wrong = 0, bookmarked = 0;
+      const byLesson = {};
+      LESSONS.forEach((l) => {
+        byLesson[l.id] = { total: 0, done: 0, correct: 0, mcqTotal: 0, tfTotal: 0 };
+      });
+      ALL_QUESTIONS.forEach((q) => {
+        byLesson[q.lesson].total += 1;
+        if (q.kind === "mcq") byLesson[q.lesson].mcqTotal += 1;
+        else byLesson[q.lesson].tfTotal += 1;
+
+        if (state.bookmarks[q.id]) bookmarked += 1;
+        if (state.checked[q.id]) {
+          done += 1;
+          byLesson[q.lesson].done += 1;
+          const ok = isQuestionCorrect(q, state.answers[q.id]);
+          if (ok) {
+            correct += 1;
+            byLesson[q.lesson].correct += 1;
+          } else {
+            wrong += 1;
+          }
+        }
+      });
+      return { total: ALL_QUESTIONS.length, done, correct, wrong, bookmarked, byLesson };
+    }
+
+    function calcExamScore() {
+      const ex = state.exam;
+      let mcqCorrect = 0;
+      let tfFull = 0;
+      let tfScore = 0;
+      ex.qIds.forEach((qid) => {
+        const q = QUESTION_MAP[qid];
+        const a = ex.answers[qid];
+        if (q.kind === "mcq") {
+          if (a === q.ans) mcqCorrect += 1;
+        } else {
+          const c = countTfCorrect(q, a);
+          if (c === 4) tfFull += 1;
+          tfScore += getTfScore(c);
+        }
+      });
+      const mcqMax = ex.mcqCount * 0.25;
+      const tfMax = ex.tfCount * 1.0;
+      const rawTotal = mcqCorrect * 0.25 + tfScore;
+      const rawMax = mcqMax + tfMax;
+      const scaled10 = rawMax > 0 ? (rawTotal / rawMax) * 10 : 0;
+      return { mcqCorrect, tfFull, mcqScore: mcqCorrect * 0.25, tfScore, rawTotal, rawMax, scaled10 };
+    }
+
+    function scrollToQuestionTop() {
+      const card = document.getElementById("question-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function goPrevQuestion() {
+      if (state.mode === "exam" && state.exam) {
+        if (state.exam.idx > 0) { state.exam.idx -= 1; render(); scrollToQuestionTop(); }
+      } else if (state.mode === "practice" && state.currentIdx > 0) {
+        state.currentIdx -= 1; render(); scrollToQuestionTop();
+      }
+    }
+
+    function goNextQuestion() {
+      if (state.mode === "exam" && state.exam) {
+        if (state.exam.idx < state.exam.qIds.length - 1) { state.exam.idx += 1; render(); scrollToQuestionTop(); }
+      } else if (state.mode === "practice" && state.currentIdx < state.deckIds.length - 1) {
+        state.currentIdx += 1; render(); scrollToQuestionTop();
+      }
+    }
+
+    // Main Render
+    function render() {
+      const app = document.getElementById("app");
+      const stats = calcStats();
+      const acc = stats.done > 0 ? Math.round((stats.correct / stats.done) * 100) : 0;
+
+      const hasMobileBar =
+        (state.mode === "practice" && state.deckIds.length > 0) ||
+        (state.mode === "exam" && state.exam && state.exam.qIds.length > 0);
+      app.classList.toggle("has-mobile-bar", !!hasMobileBar);
+
+      app.innerHTML = `
+        ${renderHeader(stats, acc)}
+        ${state.mode === "practice" ? renderPractice(stats) : ""}
+        ${state.mode === "exam" ? renderExamMode() : ""}
+        ${state.mode === "stats" ? renderStatsMode(stats) : ""}
+        ${hasMobileBar ? renderMobileBottomBar() : ""}
+        ${state.showNavSheetMobile ? renderNavSheetMobile() : ""}
+        ${state.showErrataModal ? renderErrataModal() : ""}
+        ${state.confirmDialog ? renderConfirmModal() : ""}
+      `;
+
+      bindEvents();
+    }
+
+    function renderMobileBottomBar() {
+      const isExam = state.mode === "exam" && state.exam;
+      const idx = isExam ? state.exam.idx : state.currentIdx;
+      const total = isExam ? state.exam.qIds.length : state.deckIds.length;
+      return `
+        <nav class="mobile-bottom-bar sm:hidden no-print" aria-label="Điều hướng câu hỏi">
+          <div class="grid grid-cols-3 gap-2 items-center max-w-5xl mx-auto">
+            <button data-action="prev-q" ${idx === 0 ? "disabled" : ""} class="min-h-[44px] text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] tap-scale cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              ← Trước
+            </button>
+            <button data-action="open-nav-sheet" class="min-h-[44px] text-xs font-bold px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] tap-scale cursor-pointer tabular-nums">
+              Câu ${idx + 1}/${total} ▾
+            </button>
+            <button data-action="next-q" ${idx >= total - 1 ? "disabled" : ""} class="min-h-[44px] text-xs font-semibold px-3 py-2 rounded-xl pill-active tap-scale cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              Tiếp →
+            </button>
+          </div>
+        </nav>
+      `;
+    }
+
+    function renderNavSheetMobile() {
+      const isExam = state.mode === "exam" && state.exam;
+      const qIds = isExam ? state.exam.qIds : state.deckIds;
+      const currentIdx = isExam ? state.exam.idx : state.currentIdx;
+      const answersMap = isExam ? state.exam.answers : state.answers;
+      const checkedMap = isExam
+        ? (state.exam.submitted ? Object.fromEntries(qIds.map((id) => [id, true])) : {})
+        : state.checked;
+      return `
+        <div data-action="close-nav-sheet-backdrop" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 no-print" style="background: rgba(0,0,0,0.5);">
+          <div class="modal-panel bg-[var(--card)] border-t sm:border border-[var(--border)] rounded-t-2xl sm:rounded-xl w-full sm:max-w-lg p-4 space-y-3 shadow-xl" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">Bảng câu hỏi (${qIds.length} câu)</h3>
+              <button data-action="close-nav-sheet" class="min-h-[38px] text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                Đóng
+              </button>
+            </div>
+            ${renderNavGrid(qIds, currentIdx, answersMap, checkedMap, !isExam, true)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHeader(stats, acc) {
+      return `
+        <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight">Ôn tập Tin học 12 – Học kì I</h1>
+                <span class="text-xs px-2 py-0.5 rounded-full tint-primary border font-medium text-[var(--primary)]">Bài 8 – 16</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                107 câu Trắc nghiệm + 18 câu Đúng/Sai (72 ý) bám sát Đề cương 2026–2027
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap no-print">
+              ${isStandaloneEnv ? `
+                <button data-action="toggle-theme" title="Chuyển giao diện Sáng / Tối" class="min-h-[36px] text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                  ${standaloneTheme === "dark" ? "☀️ Sáng" : "🌙 Tối"}
+                </button>
+              ` : ""}
+              <button data-action="open-errata" class="min-h-[36px] text-xs px-2.5 py-1.5 rounded-lg tint-warning border font-medium flex items-center gap-1 cursor-pointer">
+                <span>⚠</span>
+                <span>2 lưu ý gốc</span>
+              </button>
+              <button data-action="reset-all" class="min-h-[36px] text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] cursor-pointer">
+                Đặt lại
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-[var(--border)]">
+            <div class="grid grid-cols-3 sm:flex items-center gap-1.5">
+              ${[
+                { id: "practice", label: "Ôn từng câu", full: "Ôn luyện từng câu" },
+                { id: "exam", label: "Thi thử", full: "Thi thử bấm giờ" },
+                { id: "stats", label: "Thống kê", full: "Thống kê theo bài" }
+              ].map((t) => `
+                <button data-mode="${t.id}" class="min-h-[40px] sm:min-h-[34px] text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-lg border whitespace-nowrap cursor-pointer transition-colors text-center ${state.mode === t.id ? "pill-active" : "pill-idle"}">
+                  <span class="sm:hidden">${t.label}</span>
+                  <span class="hidden sm:inline">${t.full}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 text-xs tabular-nums">
+              <span class="text-[var(--muted-foreground)]">Đã làm: <strong class="text-[var(--foreground)]">${stats.done}/${stats.total}</strong></span>
+              <span class="text-[var(--muted-foreground)]">Đúng: <strong style="color: var(--success)">${stats.correct}</strong> (${acc}%)</span>
+              ${state.streak >= 2 ? `<span class="px-2 py-0.5 rounded-full tint-success border font-medium" style="color: var(--success)">🔥 ${state.streak}</span>` : ""}
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderPractice(stats) {
+      const qid = state.deckIds[state.currentIdx];
+      const q = qid ? QUESTION_MAP[qid] : null;
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1">
+              ${[
+                { id: "all", label: `Tất cả (${ALL_QUESTIONS.length})` },
+                { id: "mcq", label: `Trắc nghiệm (${MCQ_DATA.length})` },
+                { id: "tf", label: `Đúng/Sai (${TF_DATA.length})` },
+                { id: "wrong", label: `Sai (${stats.wrong})` },
+                { id: "bookmark", label: `★ (${stats.bookmarked})` }
+              ].map((f) => `
+                <button data-fkind="${f.id}" class="min-h-[36px] sm:min-h-[30px] text-xs px-3 sm:px-2.5 py-1 rounded-lg border whitespace-nowrap cursor-pointer shrink-0 ${state.filterKind === f.id ? "pill-active font-medium" : "pill-idle"}">
+                  ${f.label}
+                </button>
+              `).join("")}
+            </div>
+            <button data-action="toggle-mobile-filters" class="sm:hidden shrink-0 min-h-[36px] text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer font-medium">
+              ${state.showFiltersMobile ? "Ẩn ▲" : "Lọc ▼"}
+            </button>
+          </div>
+
+          <div class="${state.showFiltersMobile ? "block" : "hidden"} sm:block space-y-2.5 pt-2.5 border-t border-[var(--border)]">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button data-flesson="all" class="min-h-[34px] sm:min-h-[28px] text-xs px-3 sm:px-2.5 py-1 rounded-full border whitespace-nowrap cursor-pointer shrink-0 ${state.filterLesson === "all" ? "pill-active font-medium" : "pill-idle"}">
+                Tất cả bài
+              </button>
+              ${LESSONS.map((l) => `
+                <button data-flesson="${l.id}" class="min-h-[34px] sm:min-h-[28px] text-xs px-3 sm:px-2.5 py-1 rounded-full border whitespace-nowrap cursor-pointer shrink-0 ${state.filterLesson === l.id ? "pill-active font-medium" : "pill-idle"}" title="${l.name}">
+                  ${l.short}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer select-none min-h-[32px]">
+                  <input type="checkbox" id="chk-shuffle-q" ${state.shuffleQuestions ? "checked" : ""} class="w-4 h-4 accent-[var(--primary)]" />
+                  <span>Trộn thứ tự câu</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none min-h-[32px]">
+                  <input type="checkbox" id="chk-shuffle-opt" ${state.shuffleOptions ? "checked" : ""} class="w-4 h-4 accent-[var(--primary)]" />
+                  <span>Trộn đáp án A/B/C/D</span>
+                </label>
+                <button data-action="toggle-nav-grid" class="hidden sm:inline-flex items-center min-h-[32px] px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                  ${state.showNavGrid ? "Ẩn bảng câu hỏi" : `Bảng câu hỏi (${state.deckIds.length})`}
+                </button>
+              </div>
+
+              <div class="relative w-full sm:w-56">
+                <input id="search-input" type="text" value="${escapeHtml(state.search)}" placeholder="Tìm từ khóa (vd: iframe, rgb...)" class="w-full text-base sm:text-xs px-3 py-2 sm:py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+            </div>
+          </div>
+
+          ${state.showNavGrid ? `<div class="hidden sm:block">${renderNavGrid(state.deckIds, state.currentIdx, state.answers, state.checked, true, false)}</div>` : ""}
+        </section>
+
+        ${q ? renderQuestionCard(q, {
+          idx: state.currentIdx,
+          total: state.deckIds.length,
+          answer: state.answers[q.id],
+          isChecked: !!state.checked[q.id],
+          optionOrder: getOptionOrder(q.id, state.optionOrders, state.shuffleOptions),
+          isBookmarked: !!state.bookmarks[q.id],
+          isExam: false
+        }) : renderEmptyDeck()}
+      `;
+    }
+
+    function renderEmptyDeck() {
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2.5">
+          <div class="text-base font-semibold">Không có câu hỏi nào trong bộ lọc này</div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            ${state.filterKind === "wrong"
+              ? "Tuyệt vời! Bạn hiện không có câu nào làm sai trong phạm vi đang chọn."
+              : state.filterKind === "bookmark"
+              ? "Bạn chưa đánh dấu câu hỏi nào. Hãy bấm biểu tượng ngôi sao ở góc câu hỏi để lưu lại câu cần xem lại."
+              : "Hãy thử chọn lại bộ lọc bài học hoặc xoá từ khoá tìm kiếm."}
+          </p>
+          <button data-action="clear-filters" class="mt-2 min-h-[40px] text-xs px-4 py-2 rounded-lg pill-active cursor-pointer">
+            Xem toàn bộ 125 câu
+          </button>
+        </div>
+      `;
+    }
+
+    function renderNavGrid(qIds, currentIdx, answersMap, checkedMap, isPractice, isModal) {
+      return `
+        <div class="${isModal ? "" : "pt-3 border-t border-[var(--border)]"} space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <span>Nhấp vào số câu để chuyển nhanh:</span>
+            <div class="flex items-center gap-3">
+              ${isPractice ? `
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--success)"></span>Đúng</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--error)"></span>Sai</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)] bg-[var(--content)]"></span>Chưa làm</span>
+              ` : `
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--primary)"></span>Đã chọn</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block border border-[var(--border)] bg-[var(--content)]"></span>Chưa chọn</span>
+              `}
+            </div>
+          </div>
+          <div class="grid ${isModal ? "grid-cols-5 sm:grid-cols-8 gap-2" : "grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"}">
+            ${qIds.map((id, i) => {
+              const q = QUESTION_MAP[id];
+              let cls = "bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]";
+              if (isPractice || (state.exam && state.exam.submitted)) {
+                if (checkedMap[id]) {
+                  const ok = isQuestionCorrect(q, answersMap[id]);
+                  cls = ok ? "tint-success font-semibold" : "tint-error font-semibold";
+                }
+              } else {
+                const a = answersMap[id];
+                const answered = q.kind === "mcq"
+                  ? a !== undefined
+                  : (Array.isArray(a) && a.every((v) => v !== null && v !== undefined));
+                if (answered) cls = "tint-primary font-semibold text-[var(--primary)]";
+              }
+              const star = isPractice && state.bookmarks[id] ? "★" : "";
+              return `
+                <button data-jump="${i}" class="${isModal ? "min-h-[42px]" : "min-h-[34px]"} text-xs py-1 rounded-lg border text-center cursor-pointer tabular-nums relative ${cls} ${i === currentIdx ? "nav-dot-current" : ""}">
+                  ${i + 1}${star ? `<span class="absolute -top-1 -right-0.5 text-xs" style="color: var(--warning)">★</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCard(q, opts) {
+      const lessonInfo = LESSONS.find((l) => l.id === q.lesson);
+      const kindBadge = q.kind === "mcq"
+        ? `<span class="text-xs px-2 py-0.5 rounded-full tint-primary border font-medium text-[var(--primary)]">Phần I · Trắc nghiệm</span>`
+        : `<span class="text-xs px-2 py-0.5 rounded-full tint-warning border font-medium" style="color: var(--warning)">Phần II · Đúng / Sai</span>`;
+
+      const pct = opts.total > 0 ? Math.round(((opts.idx + 1) / opts.total) * 100) : 0;
+
+      return `
+        <article id="question-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="h-1 bg-[var(--content)]">
+            <div class="h-full transition-all duration-200" style="width: ${pct}%; background-color: var(--primary);"></div>
+          </div>
+
+          <div class="p-3.5 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <span class="text-xs font-bold tabular-nums px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">
+                  Câu ${opts.idx + 1}/${opts.total}
+                </span>
+                ${kindBadge}
+                <span class="text-xs text-[var(--muted-foreground)]">${lessonInfo.name} (${q.orig})</span>
+              </div>
+
+              ${!opts.isExam ? `
+                <div class="flex items-center gap-1.5 no-print">
+                  ${opts.isChecked ? `
+                    <button data-action="retry-q" data-qid="${q.id}" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                      Làm lại
+                    </button>
+                  ` : ""}
+                  <button data-action="bookmark-q" data-qid="${q.id}" title="Đánh dấu xem lại" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${opts.isBookmarked ? "tint-warning font-medium" : "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]"}">
+                    ${opts.isBookmarked ? "★ Đã lưu" : "☆ Đánh dấu"}
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+
+            ${q.kind === "mcq" ? renderMcqBody(q, opts) : renderTfBody(q, opts)}
+
+            <div class="hidden sm:flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)] no-print">
+              <button data-action="prev-q" ${opts.idx === 0 ? "disabled" : ""} class="min-h-[40px] text-xs font-medium px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                ← Câu trước
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)] text-center">
+                ${q.kind === "mcq" && !opts.isChecked ? "Phím tắt: A–D / 1–4 chọn đáp án · ← / → chuyển câu · G bảng câu" : "Phím tắt: ← / → chuyển câu · G bảng câu"}
+              </span>
+              <button data-action="next-q" ${opts.idx >= opts.total - 1 ? "disabled" : ""} class="min-h-[40px] text-xs font-medium px-4 py-2 rounded-lg pill-active cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                Câu tiếp →
+              </button>
+            </div>
+            <div class="sm:hidden text-center text-xs text-[var(--muted-foreground)] pt-1">
+              Mẹo: Vuốt trái / phải để chuyển câu nhanh
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMcqBody(q, opts) {
+      const letters = ["A", "B", "C", "D"];
+      const showResult = opts.isChecked;
+      const selected = opts.answer;
+
+      return `
+        <div class="space-y-3">
+          <div class="text-sm sm:text-base font-medium leading-relaxed">
+            ${renderRichText(q.q)}
+          </div>
+          ${q.visual ? renderVisual(q.visual) : ""}
+
+          <div class="grid grid-cols-1 ${q.isCodeOptions ? "md:grid-cols-2" : ""} gap-2.5">
+            ${opts.optionOrder.map((origIdx, dispPos) => {
+              const isSelected = selected === origIdx;
+              const isRight = origIdx === q.ans;
+              let cardCls = "bg-[var(--card)] border-[var(--border)] opt-hover";
+              let badgeCls = "bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]";
+
+              if (showResult) {
+                if (isRight) {
+                  cardCls = "tint-success";
+                  badgeCls = "text-[var(--primary-foreground)] border-transparent";
+                } else if (isSelected && !isRight) {
+                  cardCls = "tint-error";
+                  badgeCls = "text-[var(--primary-foreground)] border-transparent";
+                } else {
+                  cardCls = "bg-[var(--card)] border-[var(--border)] opacity-65";
+                }
+              } else if (isSelected) {
+                cardCls = "tint-primary";
+                badgeCls = "pill-active";
+              }
+
+              const badgeStyle = showResult
+                ? (isRight ? "background-color: var(--success);" : (isSelected ? "background-color: var(--error);" : ""))
+                : "";
+
+              return `
+                <button data-mcq-opt="${origIdx}" data-qid="${q.id}" ${showResult ? "disabled" : ""} class="w-full min-h-[48px] text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-start gap-3 ${showResult ? "cursor-default" : "cursor-pointer"} ${cardCls}">
+                  <span class="shrink-0 w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center ${badgeCls}" style="${badgeStyle}">
+                    ${letters[dispPos]}
+                  </span>
+                  <div class="min-w-0 flex-1 text-sm leading-relaxed pt-0.5">
+                    ${q.isCodeOptions
+                      ? `<pre class="code-block">${escapeHtml(q.options[origIdx])}</pre>`
+                      : renderRichText(q.options[origIdx])}
+                  </div>
+                  ${showResult && isRight ? `<span class="shrink-0 text-xs font-bold pt-1" style="color: var(--success)">✓</span>` : ""}
+                  ${showResult && isSelected && !isRight ? `<span class="shrink-0 text-xs font-bold pt-1" style="color: var(--error)">✕</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${showResult ? `
+            <div class="p-3.5 rounded-xl border ${selected === q.ans ? "tint-success" : "tint-error"} space-y-2 text-xs sm:text-sm">
+              <div class="font-semibold" style="color: ${selected === q.ans ? "var(--success)" : "var(--error)"}">
+                ${selected === q.ans
+                  ? "✓ Chính xác!"
+                  : (selected === undefined ? "Chưa trả lời câu này." : "✕ Chưa chính xác.")}
+                Đáp án đúng: ${letters[opts.optionOrder.indexOf(q.ans)]}
+              </div>
+              <div class="leading-relaxed text-[var(--foreground)]">
+                <strong>Giải thích:</strong> ${renderRichText(q.exp)}
+              </div>
+              ${q.pdfErrata ? `
+                <div class="p-2.5 rounded-lg tint-warning border text-xs leading-relaxed">
+                  <strong>⚠ Lưu ý đề cương gốc:</strong> ${renderRichText(q.pdfErrata)}
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderTfBody(q, opts) {
+      const subLetters = ["a", "b", "c", "d"];
+      const ansArr = Array.isArray(opts.answer) ? opts.answer : [null, null, null, null];
+      const showResult = opts.isChecked;
+      const allAnswered = ansArr.every((v) => v === true || v === false);
+      const rightCount = showResult ? countTfCorrect(q, ansArr) : 0;
+      const earnedScore = showResult ? getTfScore(rightCount) : 0;
+
+      return `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm leading-relaxed">
+            ${renderRichText(q.stem)}
+          </div>
+
+          <div class="space-y-2.5">
+            ${q.items.map((item, idx) => {
+              const chosen = ansArr[idx];
+              const isOk = showResult && chosen === item.ans;
+              const isBad = showResult && chosen !== item.ans;
+
+              const rowCls = showResult
+                ? (isOk ? "tint-success" : "tint-error")
+                : "bg-[var(--card)] border-[var(--border)]";
+
+              const btnCls = (btnVal) => {
+                if (showResult) {
+                  if (item.ans === btnVal) {
+                    return "text-[var(--primary-foreground)] border-transparent font-semibold";
+                  }
+                  if (chosen === btnVal && chosen !== item.ans) {
+                    return "text-[var(--primary-foreground)] border-transparent font-semibold";
+                  }
+                  return "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] opacity-55";
+                }
+                if (chosen === btnVal) return "pill-active font-semibold";
+                return "pill-idle";
+              };
+
+              const btnStyle = (btnVal) => {
+                if (!showResult) return "";
+                if (item.ans === btnVal) return "background-color: var(--success);";
+                if (chosen === btnVal && chosen !== item.ans) return "background-color: var(--error);";
+                return "";
+              };
+
+              return `
+                <div class="p-3 rounded-xl border ${rowCls} space-y-2">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                    <div class="text-sm leading-relaxed min-w-0 flex-1">
+                      <span class="font-bold mr-1">${subLetters[idx]})</span>
+                      ${renderRichText(item.text)}
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-1.5 shrink-0 w-full sm:w-auto">
+                      <button data-tf-qid="${q.id}" data-tf-idx="${idx}" data-tf-val="true" ${showResult ? "disabled" : ""} class="min-h-[42px] sm:min-h-[34px] text-xs px-3.5 py-1.5 rounded-lg border tap-scale ${showResult ? "cursor-default" : "cursor-pointer"} ${btnCls(true)}" style="${btnStyle(true)}">
+                        Đúng
+                      </button>
+                      <button data-tf-qid="${q.id}" data-tf-idx="${idx}" data-tf-val="false" ${showResult ? "disabled" : ""} class="min-h-[42px] sm:min-h-[34px] text-xs px-3.5 py-1.5 rounded-lg border tap-scale ${showResult ? "cursor-default" : "cursor-pointer"} ${btnCls(false)}" style="${btnStyle(false)}">
+                        Sai
+                      </button>
+                    </div>
+                  </div>
+
+                  ${showResult ? `
+                    <div class="text-xs pt-1.5 border-t border-[var(--border)] space-y-1.5">
+                      <div class="leading-relaxed">
+                        <strong style="color: ${isOk ? "var(--success)" : "var(--error)"}">
+                          ${isOk ? "✓ Đúng" : (chosen === null ? "Chưa chọn" : "✕ Sai")} (Đáp án: ${item.ans ? "Đúng" : "Sai"}):
+                        </strong>
+                        <span>${renderRichText(item.exp)}</span>
+                      </div>
+                      ${item.pdfErrata ? `
+                        <div class="p-2 rounded-lg tint-warning border leading-relaxed">
+                          <strong>⚠ Lưu ý đề cương gốc:</strong> ${renderRichText(item.pdfErrata)}
+                        </div>
+                      ` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${!opts.isExam && !showResult ? `
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-[var(--muted-foreground)]">
+                Đã chọn ${ansArr.filter((v) => v !== null).length}/4 ý
+              </span>
+              <button data-action="check-tf" data-qid="${q.id}" ${allAnswered ? "" : "disabled"} class="min-h-[42px] sm:min-h-[36px] text-xs font-semibold px-4 py-2 rounded-lg pill-active tap-scale cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                Kiểm tra đáp án
+              </button>
+            </div>
+          ` : ""}
+
+          ${showResult ? `
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span>Kết quả câu Đúng/Sai: <strong>${rightCount}/4 ý đúng</strong></span>
+              <span class="font-semibold px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)]">
+                Điểm chuẩn THPT: ${earnedScore.toFixed(2).replace(/\.00$/, "")} / 1.0 điểm
+              </span>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderExamMode() {
+      if (!state.exam) {
+        const cfg = state.examConfig;
+        const availMcq = MCQ_DATA.filter((q) => cfg.lesson === "all" || q.lesson === cfg.lesson).length;
+        const availTf = TF_DATA.filter((q) => cfg.lesson === "all" || q.lesson === cfg.lesson).length;
+        return `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+            <div>
+              <h2 class="text-base font-bold">Thiết lập đề thi thử bấm giờ</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">
+                Cấu trúc chuẩn định dạng mới Bộ GD&ĐT: Phần I (Trắc nghiệm 0,25đ/câu) + Phần II (Đúng/Sai tối đa 1,0đ/câu: đúng 1 ý = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ).
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div class="space-y-1.5">
+                <label class="font-medium block">Phạm vi kiến thức</label>
+                <select id="ex-lesson" class="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+                  <option value="all" ${cfg.lesson === "all" ? "selected" : ""}>Toàn bộ đề cương (Bài 8–16)</option>
+                  ${LESSONS.map((l) => `<option value="${l.id}" ${cfg.lesson === l.id ? "selected" : ""}>${l.name}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="font-medium block">Thời gian làm bài (phút)</label>
+                <select id="ex-minutes" class="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+                  ${[15, 30, 45, 60].map((m) => `<option value="${m}" ${cfg.minutes === m ? "selected" : ""}>${m} phút</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="font-medium block">Số câu Phần I – Trắc nghiệm (tối đa ${availMcq})</label>
+                <input id="ex-mcq" type="number" inputmode="numeric" min="0" max="${availMcq}" value="${Math.min(cfg.mcqCount, availMcq)}" class="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="font-medium block">Số câu Phần II – Đúng/Sai (tối đa ${availTf})</label>
+                <input id="ex-tf" type="number" inputmode="numeric" min="0" max="${availTf}" value="${Math.min(cfg.tfCount, availTf)}" class="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">
+                Mặc định chuẩn đề HK1: <strong>24 câu Trắc nghiệm + 4 câu Đúng/Sai = 10 điểm (45 phút)</strong>
+              </div>
+              <button data-action="start-exam" class="w-full sm:w-auto min-h-[44px] text-xs font-semibold px-5 py-2.5 rounded-lg pill-active tap-scale cursor-pointer">
+                Bắt đầu làm bài →
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      const ex = state.exam;
+      const qid = ex.qIds[ex.idx];
+      const q = QUESTION_MAP[qid];
+      const score = ex.submitted ? calcExamScore() : null;
+      const checkedMap = ex.submitted ? Object.fromEntries(ex.qIds.map((id) => [id, true])) : {};
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${ex.timeLeft <= 300 && !ex.submitted ? "tint-error" : "tint-primary"} border tabular-nums">
+                ⏱ <span id="exam-timer">${formatTime(ex.timeLeft)}</span>
+              </span>
+              <span class="text-xs text-[var(--muted-foreground)]">
+                ${ex.mcqCount} Trắc nghiệm · ${ex.tfCount} Đúng/Sai
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              ${!ex.submitted ? `
+                <button data-action="submit-exam" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg pill-active cursor-pointer">
+                  Nộp bài
+                </button>
+              ` : `
+                <button data-action="start-exam" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg pill-active cursor-pointer">
+                  Tạo đề mới
+                </button>
+              `}
+              <button data-action="exit-exam" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                Thoát
+              </button>
+            </div>
+          </div>
+
+          ${ex.submitted ? `
+            <div class="p-4 rounded-xl tint-primary border grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">Tổng điểm (thang 10)</div>
+                <div class="text-2xl font-extrabold tabular-nums text-[var(--primary)]">${score.scaled10.toFixed(2)}</div>
+              </div>
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">Phần I (Trắc nghiệm)</div>
+                <div class="text-base font-bold tabular-nums">${score.mcqCorrect}/${ex.mcqCount} câu</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${score.mcqScore.toFixed(2)} đ</div>
+              </div>
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">Phần II (Đúng/Sai)</div>
+                <div class="text-base font-bold tabular-nums">${score.tfFull}/${ex.tfCount} trọn vẹn</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${score.tfScore.toFixed(2)} đ</div>
+              </div>
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">Thời gian đã dùng</div>
+                <div class="text-base font-bold tabular-nums">${formatTime(ex.totalSeconds - ex.timeLeft)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Xem chi tiết bên dưới</div>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="hidden sm:block">
+            ${renderNavGrid(ex.qIds, ex.idx, ex.answers, checkedMap, false, false)}
+          </div>
+        </section>
+
+        ${renderQuestionCard(q, {
+          idx: ex.idx,
+          total: ex.qIds.length,
+          answer: ex.answers[q.id],
+          isChecked: ex.submitted,
+          optionOrder: ex.optionOrders[q.id] || [0, 1, 2, 3],
+          isBookmarked: false,
+          isExam: true
+        })}
+      `;
+    }
+
+    function renderStatsMode(stats) {
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Tiến độ chung</div>
+              <div class="text-xl font-bold tabular-nums mt-0.5">${stats.done}/${stats.total}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Tỉ lệ chính xác</div>
+              <div class="text-xl font-bold tabular-nums mt-0.5" style="color: var(--success)">${stats.done ? Math.round((stats.correct / stats.done) * 100) : 0}%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Câu cần ôn lại (sai)</div>
+              <div class="text-xl font-bold tabular-nums mt-0.5" style="color: var(--error)">${stats.wrong}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Chuỗi đúng dài nhất</div>
+              <div class="text-xl font-bold tabular-nums mt-0.5 text-[var(--primary)]">${state.bestStreak}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="text-sm font-bold">Mức độ nắm vững theo từng bài</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${LESSONS.map((l) => {
+                const b = stats.byLesson[l.id];
+                const donePct = b.total ? Math.round((b.done / b.total) * 100) : 0;
+                const accPct = b.done ? Math.round((b.correct / b.done) * 100) : 0;
+                return `
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-semibold truncate">${l.name}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${b.mcqTotal} TN · ${b.tfTotal} Đ/S</div>
+                      </div>
+                      <button data-practice-lesson="${l.id}" class="shrink-0 text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+                        Ôn bài này
+                      </button>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+                      <div class="h-full transition-all" style="width: ${donePct}%; background-color: var(--primary);"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs tabular-nums text-[var(--muted-foreground)]">
+                      <span>Đã làm: ${b.done}/${b.total}</span>
+                      <span>Đúng: ${b.correct}/${b.done} (${accPct}%)</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderConfirmModal() {
+      const d = state.confirmDialog;
+      return `
+        <div data-action="cancel-confirm-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 no-print" style="background: rgba(0,0,0,0.5);">
+          <div class="modal-panel bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+            <div class="space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold">${escapeHtml(d.title)}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(d.message)}</p>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button data-action="cancel-confirm" class="min-h-[40px] text-xs px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+                Huỷ
+              </button>
+              <button data-action="ok-confirm" class="min-h-[40px] text-xs font-semibold px-4 py-2 rounded-lg pill-active cursor-pointer">
+                ${escapeHtml(d.confirmLabel)}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderErrataModal() {
+      return `
+        <div data-action="close-errata-backdrop" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 no-print" style="background: rgba(0,0,0,0.5);">
+          <div class="modal-panel bg-[var(--card)] border-t sm:border border-[var(--border)] rounded-t-2xl sm:rounded-xl max-w-lg w-full p-5 space-y-3.5 shadow-xl" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">⚠ 2 điểm sai sót đáp án trong đề cương PDF gốc</h3>
+              <button data-action="close-errata" class="min-h-[38px] text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer shrink-0">Đóng</button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+              <div class="p-3 rounded-lg tint-warning border space-y-1">
+                <div class="font-semibold">1. Bài 13 – Câu 9 (Trắc nghiệm)</div>
+                <p>Đề hỏi: <em>“Mẫu CSS dùng để định dạng chữ in nghiêng cho tất cả các thẻ q”</em>. Đề cương gốc tô đỏ nhầm <strong>C. <code class="code-inline">q {font-family: italics;}</code></strong>. Trong thực tế chuẩn CSS và SGK, thuộc tính tạo chữ nghiêng phải là <strong>D. <code class="code-inline">q {font-style: italics;}</code></strong> (và giá trị chuẩn CSS là <code class="code-inline">italic</code>, không có chữ <code class="code-inline">s</code>).</p>
+              </div>
+              <div class="p-3 rounded-lg tint-warning border space-y-1">
+                <div class="font-semibold">2. Bài 15 – Câu 3, ý b (Đúng/Sai)</div>
+                <p>Phát biểu: <em>“Thuộc tính <code class="code-inline">background-color</code> không có tính kế thừa trong CSS.”</em> Đề cương gốc ghi đáp án <strong>Sai</strong> (cho rằng có tính kế thừa). Tuy nhiên theo chuẩn CSS & SGK Tin học 12 (và ngay chính Câu 7A Bài 15 trong đề cương), <code class="code-inline">background-color</code> <strong>KHÔNG có tính kế thừa</strong> → đáp án đúng về kiến thức là <strong>Đúng</strong>.</p>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Trong ứng dụng này, cả 2 câu đều chấm theo kiến thức chuẩn CSS/SGK và kèm hộp nhắc nhở để bạn không bị bất ngờ nếu kiểm tra trên lớp.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-mode]").forEach((el) => {
+        el.onclick = () => {
+          state.mode = el.dataset.mode;
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-fkind]").forEach((el) => {
+        el.onclick = () => {
+          state.filterKind = el.dataset.fkind;
+          rebuildDeck(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-flesson]").forEach((el) => {
+        el.onclick = () => {
+          const val = el.dataset.flesson;
+          state.filterLesson = val === "all" ? "all" : Number(val);
+          rebuildDeck(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-practice-lesson]").forEach((el) => {
+        el.onclick = () => {
+          state.mode = "practice";
+          state.filterKind = "all";
+          state.filterLesson = Number(el.dataset.practiceLesson);
+          state.search = "";
+          rebuildDeck(true);
+          render();
+        };
+      });
+
+      const chkQ = document.getElementById("chk-shuffle-q");
+      if (chkQ) chkQ.onchange = (e) => {
+        state.shuffleQuestions = e.target.checked;
+        rebuildDeck(true);
+        render();
+      };
+
+      const chkOpt = document.getElementById("chk-shuffle-opt");
+      if (chkOpt) chkOpt.onchange = (e) => {
+        state.shuffleOptions = e.target.checked;
+        state.optionOrders = {};
+        render();
+      };
+
+      const searchInp = document.getElementById("search-input");
+      if (searchInp) {
+        searchInp.oninput = (e) => {
+          state.search = e.target.value;
+          const caret = e.target.selectionStart;
+          rebuildDeck(true);
+          render();
+          const refreshed = document.getElementById("search-input");
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(caret, caret);
+          }
+        };
+      }
+
+      document.querySelectorAll("[data-mcq-opt]").forEach((el) => {
+        el.onclick = () => {
+          const qid = el.dataset.qid;
+          const origIdx = Number(el.dataset.mcqOpt);
+          if (state.mode === "exam" && state.exam) selectMcqExam(qid, origIdx);
+          else selectMcqPractice(qid, origIdx);
+        };
+      });
+
+      document.querySelectorAll("[data-tf-qid]").forEach((el) => {
+        el.onclick = () => {
+          const qid = el.dataset.tfQid;
+          const idx = Number(el.dataset.tfIdx);
+          const val = el.dataset.tfVal === "true";
+          if (state.mode === "exam" && state.exam) toggleTfExam(qid, idx, val);
+          else toggleTfPractice(qid, idx, val);
+        };
+      });
+
+      document.querySelectorAll("[data-jump]").forEach((el) => {
+        el.onclick = () => {
+          const i = Number(el.dataset.jump);
+          if (state.mode === "exam" && state.exam) state.exam.idx = i;
+          else state.currentIdx = i;
+          state.showNavSheetMobile = false;
+          render();
+          scrollToQuestionTop();
+        };
+      });
+
+      document.querySelectorAll("[data-action]").forEach((el) => {
+        el.onclick = (e) => {
+          const act = el.dataset.action;
+          if (act === "close-errata-backdrop" && e.target !== el) return;
+          if (act === "cancel-confirm-backdrop" && e.target !== el) return;
+          if (act === "close-nav-sheet-backdrop" && e.target !== el) return;
+          if (act === "toggle-theme") toggleStandaloneTheme();
+          else if (act === "open-errata") { state.showErrataModal = true; render(); }
+          else if (act === "close-errata" || act === "close-errata-backdrop") { state.showErrataModal = false; render(); }
+          else if (act === "open-nav-sheet") { state.showNavSheetMobile = true; render(); }
+          else if (act === "close-nav-sheet" || act === "close-nav-sheet-backdrop") { state.showNavSheetMobile = false; render(); }
+          else if (act === "cancel-confirm" || act === "cancel-confirm-backdrop") { state.confirmDialog = null; render(); }
+          else if (act === "ok-confirm") {
+            const cb = state.confirmDialog && state.confirmDialog.onConfirm;
+            state.confirmDialog = null;
+            render();
+            if (cb) cb();
+          }
+          else if (act === "reset-all") resetAllProgress();
+          else if (act === "toggle-mobile-filters") { state.showFiltersMobile = !state.showFiltersMobile; render(); }
+          else if (act === "toggle-nav-grid") { state.showNavGrid = !state.showNavGrid; render(); }
+          else if (act === "clear-filters") {
+            state.filterKind = "all";
+            state.filterLesson = "all";
+            state.search = "";
+            rebuildDeck(true);
+            render();
+          }
+          else if (act === "retry-q") retryQuestion(el.dataset.qid);
+          else if (act === "bookmark-q") toggleBookmark(el.dataset.qid);
+          else if (act === "check-tf") checkTfPractice(el.dataset.qid);
+          else if (act === "prev-q") goPrevQuestion();
+          else if (act === "next-q") goNextQuestion();
+          else if (act === "start-exam") startExam();
+          else if (act === "submit-exam") submitExam(false);
+          else if (act === "exit-exam") exitExam();
+        };
+      });
+
+      // Touch swipe navigation on question card (phones & tablets)
+      const qCard = document.getElementById("question-card");
+      if (qCard) {
+        let touchStartX = 0, touchStartY = 0, touchBlocked = false;
+        qCard.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          const target = e.target;
+          touchBlocked = !!(target && target.closest && target.closest("pre, .code-block, input, select, textarea"));
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        qCard.addEventListener("touchend", (e) => {
+          if (touchBlocked || !e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            if (dx < 0) goNextQuestion();
+            else goPrevQuestion();
+          }
+        }, { passive: true });
+      }
+
+      // Exam config bindings
+      const exLesson = document.getElementById("ex-lesson");
+      if (exLesson) exLesson.onchange = (e) => {
+        state.examConfig.lesson = e.target.value === "all" ? "all" : Number(e.target.value);
+        render();
+      };
+      const exMinutes = document.getElementById("ex-minutes");
+      if (exMinutes) exMinutes.onchange = (e) => {
+        state.examConfig.minutes = Number(e.target.value);
+      };
+      const exMcq = document.getElementById("ex-mcq");
+      if (exMcq) exMcq.onchange = (e) => {
+        state.examConfig.mcqCount = Math.max(0, Number(e.target.value) || 0);
+      };
+      const exTf = document.getElementById("ex-tf");
+      if (exTf) exTf.onchange = (e) => {
+        state.examConfig.tfCount = Math.max(0, Number(e.target.value) || 0);
+      };
+    }
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+      if (state.confirmDialog) {
+        if (e.key === "Escape") { state.confirmDialog = null; render(); }
+        return;
+      }
+      if (state.showNavSheetMobile) {
+        if (e.key === "Escape") { state.showNavSheetMobile = false; render(); }
+        return;
+      }
+      if (state.showErrataModal) {
+        if (e.key === "Escape") { state.showErrataModal = false; render(); }
+        return;
+      }
+
+      const isExam = state.mode === "exam" && state.exam;
+      const isPractice = state.mode === "practice";
+      if (!isExam && !isPractice) return;
+
+      const list = isExam ? state.exam.qIds : state.deckIds;
+      const idx = isExam ? state.exam.idx : state.currentIdx;
+      if (!list.length) return;
+
+      if (e.key === "g" || e.key === "G") {
+        if (window.innerWidth < 640) state.showNavSheetMobile = !state.showNavSheetMobile;
+        else state.showNavGrid = !state.showNavGrid;
+        render();
+        return;
+      }
+      if (e.key === "ArrowLeft" && idx > 0) {
+        goPrevQuestion();
+        return;
+      }
+      if (e.key === "ArrowRight" && idx < list.length - 1) {
+        goNextQuestion();
+        return;
+      }
+
+      const q = QUESTION_MAP[list[idx]];
+      if (q && q.kind === "mcq") {
+        const keyMap = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2, "4": 3, "d": 3, "D": 3 };
+        if (e.key in keyMap) {
+          const dispPos = keyMap[e.key];
+          const order = isExam
+            ? (state.exam.optionOrders[q.id] || [0, 1, 2, 3])
+            : getOptionOrder(q.id, state.optionOrders, state.shuffleOptions);
+          if (isExam) selectMcqExam(q.id, order[dispPos]);
+          else selectMcqPractice(q.id, order[dispPos]);
+        }
+      }
+    });
+
+    initEnvironment();
+    rebuildDeck(true);
+    render();
+  </script>
+</body>
+</html>
